@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python Contracting Ltd.</title>
+<meta name="claude:search" content="Website for Python Contracting Ltd., a renovation and construction company in Langley, British Columbia. The hero builds a real medical clinic in 3D as you scroll, followed by a 3D walk through homes and clinics, services, process, portfolio and contact. Pages: Home, About, Residential, Commercial, Portfolio. Bottle green, light green, gold and cream.">
+<meta name="description" content="Custom home renovations and turnkey medical, dental and commercial tenant improvements across the Fraser Valley and Lower Mainland.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a2018">
+<link rel="icon" href="mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&display=swap">
+<style>
+/* bottle green base, light green second, gold and cream type */
+:root{--bg:#0a2018;--bg2:#0f2b20;--ink:#f8f0de;--mute:#cbd8c8;--gold:#e6c486;--acc:#1d6a49;--wipe:#a9cba6;--lite:#dcead5;--deep:#123326;--line:rgba(214,232,206,.18);--ease:cubic-bezier(.22,.7,.2,1);--wrap:min(1200px,100% - 48px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.75 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,dl,dd,blockquote{margin:0}p{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
+h1,h2{font-weight:500}
+h2{font-size:clamp(32px,4vw,57px);line-height:1.06;letter-spacing:-.032em}
+em{font-style:normal;color:var(--gold)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+.wrap{width:var(--wrap);margin-inline:auto}
+.eye{font-size:11px;font-weight:800;letter-spacing:.2em;line-height:1.5;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:99px;background:var(--gold);color:#12301f;font:700 14px/1.3 Figtree,sans-serif;text-align:center;border:1px solid transparent;cursor:pointer;transition:background .35s,color .35s,border-color .35s,transform .35s var(--ease)}
+.btn:hover{background:#f5dcab;transform:translateY(-1px)}
+.btn.ghost{background:none;border-color:rgba(230,196,134,.6);color:var(--ink)}.btn.ghost:hover{background:rgba(230,196,134,.14)}
+.more{display:inline-block;padding:10px 0;font-weight:700;border-bottom:1px solid currentColor}
+.lite{background:var(--lite);color:#0f2b20}.lite .eye{color:#33634b}.lite em{color:#1d6a49}
+/* reveal on scroll */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--i,0)*.12s)}
+.js .rv.in{opacity:1;transform:none}
+/* photo frame: a light green panel wipes away while the frame swings upright in 3D */
+.slot{position:relative;overflow:hidden;background:var(--deep);border-radius:2px}
+.slot img,.slot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%);transition:transform 1.7s var(--ease)}
+.js .slot{transform:perspective(1300px) rotateX(9deg) rotateY(-7deg) scale(.96);transition:transform 1.5s var(--ease)}
+.js .slot.in{transform:perspective(1300px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.js .slot.live{transition-duration:.25s}
+.js .slot:not(.in) img,.js .slot:not(.in) video{transform:scale(1.12)}
+.js .slot::after{content:"";position:absolute;inset:-1px;background:var(--wipe);transform-origin:right;transition:transform 1.25s cubic-bezier(.66,0,.16,1) calc(.1s + var(--i,0)*.14s)}
+.js .slot.in::after{transform:scaleX(0)}
+@media(max-width:760px){:root{--wrap:calc(100% - 44px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:20;height:72px;border-bottom:1px solid transparent;transition:background .45s,border-color .45s}
+.top>.wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:11px;line-height:1}
+.logo img{display:block;filter:brightness(.2) saturate(.6);transition:filter .45s}
+.logo .m{height:46px;width:auto}.logo .w{height:17px;width:auto}
+.logo span{display:block;margin-top:7px;font-size:9px;font-weight:700;letter-spacing:.31em;color:#16382a;transition:color .45s}
+.lit .logo img,.solid .logo img,footer .logo img{filter:none}
+.lit .logo span,.solid .logo span,footer .logo span{color:var(--gold)}
+.solid{background:var(--bg);border-color:var(--line)}
+.pill{position:relative;display:flex;align-items:center;gap:28px;padding:5px 5px 5px 26px;border-radius:99px;background:rgba(244,250,238,.66);border:1px solid rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#12301f;font-size:14px;font-weight:600;transition:background .45s,color .45s,border-color .45s}
+.lk{position:relative;padding:8px 0}
+.lk::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.lk:hover::after,.lk[aria-current]::after{transform:none}
+.pill .btn{min-height:40px;padding:0 20px;background:#144a34;color:#fff}.pill .btn:hover{background:#1d6a49}
+.dark .pill{background:rgba(18,56,40,.66);border-color:rgba(214,232,206,.2);color:#fff}
+.solid .pill{background:#143628;border-color:rgba(214,232,206,.2);color:#fff}
+.dark .pill .btn,.solid .pill .btn{background:var(--gold);color:#12301f}
+#menu{display:none}
+@media(min-width:961px){.links{display:contents}}
+@media(max-width:960px){
+.top{height:64px}.logo{gap:9px}.logo .m{height:40px}.logo .w{height:14px}.logo span{font-size:8px;letter-spacing:.24em;margin-top:6px}
+.pill{gap:2px;padding:3px}.pill .btn{min-height:44px;padding:0 15px;font-size:13px}
+#menu{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:inherit;padding:0;cursor:pointer}
+#menu i{display:block;width:18px;height:7px;border-block:1.5px solid;transition:height .3s}#menu[aria-expanded=true] i{height:2px}
+.links{position:absolute;right:0;top:58px;display:grid;width:220px;padding:10px 22px;border-radius:18px;background:#143628;color:#fff;border:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-8px);transition:.3s var(--ease)}
+.links.open{opacity:1;visibility:visible;transform:none}.links .lk{padding:11px 0;font-size:16px}
+}
+</style>
+<header class="top" id="top"><div class="wrap">
+  <a class="logo" href="#home" aria-label="Python Contracting, home"><img class="m" src="mark.png" alt="" width="172" height="240"><div><img class="w" src="word.png" alt="Python" width="400" height="63"><span>CONTRACTING</span></div></a>
+  <nav class="pill" aria-label="Main">
+    <div class="links" id="links"><a class="lk" href="#about">About</a><a class="lk" href="#residential">Residential</a><a class="lk" href="#commercial">Commercial</a><a class="lk" href="#portfolio">Our work</a></div>
+    <a class="btn" href="#contact">Book a Consultation</a>
+    <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i></button>
+  </nav>
+</div></header>
+<main>
+
+<!-- ======================= HOME ======================= -->
+<div class="view" id="v-home">
+<style>
+.hero{height:700vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#b9cbb0 url(shell.jpg) 50% 65%/cover}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}.stage canvas.on{opacity:1}
+.shade{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(96deg,rgba(7,30,21,.93),rgba(7,30,21,.74) 26%,rgba(7,30,21,.16) 46%,transparent 58%),linear-gradient(180deg,rgba(7,30,21,.5),transparent 18%)}
+.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(80deg,rgba(226,240,218,.86),rgba(226,240,218,.6) 34%,transparent 60%)}
+.bar{position:absolute;inset:0 0 auto;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;z-index:3}
+.tx{position:absolute;left:max(24px,calc(50% - 600px));will-change:opacity,transform}
+.intro{bottom:max(64px,9.5svh);color:#0c2a1e;max-width:800px}.intro .eye{color:#2a5a43}
+h1{font-size:clamp(35px,4.5vw,65px);line-height:1.04;letter-spacing:-.036em}
+.intro p:not(.eye){max-width:35em;margin-top:20px;font-weight:600}
+.intro .btns{margin-top:24px}.intro .btn{background:#144a34;color:#fff}.intro .btn:hover{background:#1d6a49}.intro .btn.ghost{background:rgba(255,255,255,.35);border-color:#144a34;color:#0c2a1e}
+.ch{top:max(104px,16.5svh);width:min(370px,78vw);opacity:0;visibility:hidden}
+.ch h2{font-size:clamp(34px,3.2vw,46px);line-height:1.05;white-space:nowrap}
+.ch p:not(.eye){font-size:15px;line-height:1.62;font-weight:600;margin-top:14px}.ch .btn{margin-top:20px}
+.ch.lt{color:#0c2a1e}.ch.lt .eye{color:#2a5a43}.ch.lt em{color:#14593b}
+.cue{position:absolute;right:max(24px,calc(50% - 600px));bottom:28px;font-size:11px;font-weight:700;letter-spacing:.2em;color:#0c2a1e;white-space:nowrap;text-align:center}
+.cue::after{content:"";display:block;width:1px;height:26px;margin:10px auto 0;background:currentColor;transform-origin:top;animation:drop 2.2s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(0)}55%{transform:none}100%{transform:none;opacity:0}}
+.rail{position:absolute;right:max(20px,2.2vw);top:42%;display:grid;gap:7px;margin:0;padding:14px 16px;border-radius:14px;background:rgba(7,30,21,.5);list-style:none;opacity:0;color:#fff;width:148px}
+.rail li{display:flex;align-items:center;gap:12px;font-size:10px;font-weight:700;letter-spacing:.17em;line-height:18px;opacity:.75;transition:opacity .4s}
+.rail li::before{content:"";flex:none;width:16px;height:1px;background:var(--gold);transition:width .5s var(--ease)}
+.rail li.on{opacity:1;font-weight:800}.rail li.on::before{width:34px}
+@media(max-width:760px){
+.hero{height:620vh}.stage{background-position:30% 50%}
+.tx{left:22px}.intro{right:22px;bottom:78px}.intro p:not(.eye){margin-top:14px;font-size:15px;line-height:1.6}.intro .btns{gap:8px;margin-top:18px}.intro .btn{padding:0 17px;font-size:13px}
+.veil{background:linear-gradient(180deg,rgba(226,240,218,.88),transparent 17%),linear-gradient(0deg,rgba(226,240,218,.93),rgba(226,240,218,.78) 50%,transparent 76%)}
+.ch.lt{color:#fff}.ch.lt .eye,.ch.lt em{color:var(--gold)}
+.ch{top:92px}.shade{background:linear-gradient(180deg,rgba(7,30,21,.88),rgba(7,30,21,.62) 32%,transparent 52%)}
+.cue{right:0;left:0;bottom:14px}.cue::after{height:16px;margin-top:6px}
+.rail{right:14px;top:auto;bottom:22px;width:auto;gap:2px;padding:9px 13px}
+.rail li{justify-content:flex-end;font-size:0;gap:0;height:10px;line-height:10px}.rail li.on{font-size:10px;gap:10px;height:16px}.rail li.on::before{width:24px}
+}
+</style>
+<section class="hero" id="hero" aria-label="A real clinic, built step by step as you scroll"><div class="stage" id="stage">
+  <canvas id="room" role="img" aria-label="Aspire Clinic + Pharmacy reception, from bare drywall to finished space"></canvas>
+  <div class="veil" id="veil"></div><div class="shade" id="shade"></div><div class="bar" id="bar"></div>
+  <div class="tx intro" data-a="-1" data-b=".06"><p class="eye">Fraser Valley &amp; Lower Mainland General Contracting</p><h1>High-Craft Home Renovations &amp; Turnkey Commercial Build-Outs.</h1><p>From custom residential transformations to code-compliant medical clinics and offices, Python Contracting Ltd. delivers precision builds on time and on budget.</p><div class="btns"><a class="btn" href="#contact">Request a Consultation</a><a class="btn ghost" href="#specialties">Explore Our Services</a></div></div>
+  <div class="tx ch lt" data-a=".12" data-b=".235"><p class="eye">01 · Floor</p><h2>Grey shell<br><em>to turnkey.</em></h2><p>Framing, glazing, electrical and data infrastructure, flooring and commercial finishes, executed cleanly and efficiently.</p></div>
+  <div class="tx ch" data-a=".325" data-b=".43"><p class="eye">02 · Walls</p><h2>Private rooms,<br><em>quiet walls.</em></h2><p>Acoustic soundproofing for patient privacy, exam room plumbing and X-ray or lead-lined room prep.</p></div>
+  <div class="tx ch" data-a=".49" data-b=".575"><p class="eye">03 · Light</p><h2>Air and light,<br><em>planned early.</em></h2><p>Specialized HVAC and ventilation above, calming lighting design below.</p></div>
+  <div class="tx ch" data-a=".655" data-b=".775"><p class="eye">04 · Millwork</p><h2>Custom millwork,<br><em>built to flow.</em></h2><p>Welcoming reception areas and efficient layouts, tailored to patient flow and brand identity.</p></div>
+  <div class="tx ch" data-a=".875" data-b="2"><p class="eye">05 · Open</p><h2>Doors open,<br><em>on schedule.</em></h2><p>We structure our construction schedule around your lease commencement and target opening date.</p><a class="btn" href="#commercial">Explore Commercial Services</a></div>
+  <div class="cue" id="cue">SCROLL TO BUILD</div>
+  <ol class="rail" id="rail" aria-hidden="true"><li>FLOOR</li><li>WALLS</li><li>LIGHT</li><li>MILLWORK</li><li>OPEN</li></ol>
+</div></section>
+
+<style>
+.about{padding:114px 0 108px}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:80px;align-items:center}
+.about .slot{aspect-ratio:4/5}
+.lead{margin-top:20px;color:var(--mute);font-weight:500}.lead.first{margin-top:28px;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:38px;padding-top:30px;border-top:1px solid var(--line)}
+.stats div{display:flex;flex-direction:column}
+.stats dt{order:2;font-size:13px;line-height:1.5;font-weight:600;margin-top:6px}
+.stats dd{font:400 clamp(34px,3.6vw,52px)/1 Figtree,sans-serif;letter-spacing:-.022em;color:var(--gold);white-space:nowrap}
+.marq{background:var(--acc);overflow:hidden;padding:29px 0;white-space:nowrap}
+.marq div{display:inline-flex;animation:run 60s linear infinite}
+.marq span{font:500 clamp(24px,2.3vw,33px)/1.5 Figtree,sans-serif;letter-spacing:-.022em}
+.marq span::after{content:"·";color:var(--gold);margin:0 1.05em}.marq span:nth-child(even){color:#f0d6a4}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(max-width:900px){.about{padding:84px 0 76px}.about .wrap{grid-template-columns:minmax(0,1fr);gap:44px}.about .slot{order:-1}.stats{gap:16px}.marq{padding:20px 0}}
+</style>
+<section class="about" data-story></section>
+<div class="marq"><div id="marq"></div></div>
+
+<style>
+.two{padding:114px 0}
+.two .wrap>h2{max-width:15em}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px;margin-top:48px}
+.pair .slot{aspect-ratio:4/3}
+.pair h3{font:500 clamp(24px,2.3vw,32px)/1.2 Figtree,sans-serif;letter-spacing:-.022em;margin:24px 0 10px}
+.pair p{font-weight:500;color:#2c4a3b}.pair .more{margin-top:10px;color:#14593b}
+@media(max-width:760px){.two{padding:80px 0}.pair{grid-template-columns:minmax(0,1fr);margin-top:34px}}
+</style>
+<section class="two lite" id="specialties"><div class="wrap">
+  <p class="eye rv">Two Specialties, One Standard</p><h2 class="rv">Tailored Construction for <em>How You Live &amp; Work</em></h2>
+  <div class="pair">
+    <article><a href="#residential" tabindex="-1" aria-hidden="true"><div class="slot tilt" style="--at:50% 72%"><img src="soaker-tub.jpg" alt=""></div></a><div class="rv"><h3>Residential Renovations</h3><p>Transform your home with stress-free project management, clean job sites, and lasting craftsmanship. From modern kitchens and spa-like bathrooms to full-home remodels and legal basement suites.</p><a class="more" href="#residential">Explore Residential Services →</a></div></article>
+    <article><a href="#commercial" tabindex="-1" aria-hidden="true"><div class="slot tilt" style="--i:1"><img src="clinic-desk-2.jpg" alt=""></div></a><div class="rv" style="--i:1"><h3>Commercial &amp; Medical Tenant Improvements</h3><p>Fast-tracked, turnkey build-outs designed for operational efficiency and lease deadlines. We specialize in medical clinics, dental offices, wellness studios, and modern retail or office spaces.</p><a class="more" href="#commercial">Explore Commercial Services →</a></div></article>
+  </div>
+</div></section>
+
+<style>
+.walk{height:880vh;position:relative}
+.cam{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:900px;perspective-origin:50% 48%;background:radial-gradient(ellipse 46% 42% at 50% 48%,#cfe3c6,#5f8f72 34%,#1b4a35 68%,#0b241a)}
+.world,.world>*{position:absolute;left:50%;top:48%}
+.world{will-change:transform;transform-style:preserve-3d}
+.rib{width:var(--rw);height:var(--rh);margin:calc(var(--rh)/-2) 0 0 calc(var(--rw)/-2);border:2px solid rgba(220,234,213,.55);box-shadow:inset 0 0 0 9px rgba(10,32,24,.5),inset 0 0 0 10px rgba(230,196,134,.5)}
+.pic,.rib{will-change:opacity;backface-visibility:hidden}
+.pic{width:var(--pw);margin:calc(var(--pw)*var(--up,-.62)) 0 0 calc(var(--pw)/-2)}
+.pic img{display:block;width:100%;aspect-ratio:var(--ar,4/3);object-fit:cover;border:1px solid rgba(230,196,134,.7);box-shadow:0 18px 40px rgba(4,18,12,.4);background:var(--deep)}
+.pic figcaption{margin-top:12px;font:500 22px/1.3 Figtree,sans-serif;letter-spacing:-.022em;color:#fff;text-shadow:0 1px 14px #06180f}
+.walk .head{position:absolute;left:max(24px,calc(50% - 600px));bottom:9svh;max-width:560px;z-index:2;text-shadow:0 2px 26px #06180f}
+.walk .head h2{font-size:clamp(32px,3.7vw,54px)}
+.walk .end{position:absolute;inset:auto 0 7svh;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;z-index:2;opacity:0;visibility:hidden}
+:root{--pw:min(430px,30vw,50svh);--rw:1500px;--rh:900px}
+@media(max-width:760px){.walk{height:760vh}:root{--pw:66vw;--rw:128vw;--rh:86svh}.walk .head{left:22px;right:22px}.pic figcaption{font-size:18px}}
+</style>
+<section class="walk" id="walk" aria-label="Walk through our residential and commercial work"><div class="cam" id="cam">
+  <div class="world" id="world"></div>
+  <div class="head" data-a="-1" data-b=".055"><p class="eye">Residential Renovations</p><h2>Walk through <em>the homes we renovate.</em></h2></div>
+  <div class="head" data-a=".465" data-b=".56"><p class="eye">Commercial &amp; Medical Tenant Improvements</p><h2>And <em>the clinics we build.</em></h2></div>
+  <div class="end" id="wend"><a class="btn" href="#residential">Residential Services</a> <a class="btn" href="#commercial">Commercial Services</a></div>
+</div></section>
+
+<style>
+.sec{padding:114px 0 0}.sec.far{padding-top:134px}
+.grid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:1px;margin-top:44px;padding:1px;background:#2b5341}
+.cell{background:var(--bg);display:flex;flex-direction:column}
+.cell>div{flex:1;padding:32px 28px 36px;transition:background .4s,opacity .9s var(--ease)}
+.js .cell>div{opacity:0;transition-delay:0s,calc(var(--i)*.09s)}.js .cell.in>div{opacity:1}
+.cell>div:hover{background:var(--acc)}
+.cell small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--gold);line-height:1.4}
+.cell h3{font:500 25px/1.25 Figtree,sans-serif;letter-spacing:-.022em;margin:12px 0 10px}
+.cell p{font-size:15px;line-height:1.7;font-weight:500;color:#dfe8da}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:46px 0 0;padding:0;list-style:none}
+.steps li{position:relative;padding-top:26px}
+.steps li::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--gold);transform-origin:left;transition:transform 1.1s var(--ease) calc(var(--i)*.12s)}
+.js .steps li:not(.in)::before{transform:scaleX(0)}
+.steps b{display:block;font:300 68px/1 Figtree,sans-serif;letter-spacing:-.05em;color:var(--gold)}
+.steps h3{font-size:16px;font-weight:700;line-height:1.4;margin-top:14px}
+.steps p{font-size:14.5px;line-height:1.7;font-weight:500;color:var(--mute);margin-top:4px;max-width:21em}
+@media(max-width:900px){.sec{padding-top:88px}.sec.far{padding-top:96px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.odd{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}.steps b{font-size:60px}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr);margin-top:32px}.cell>div{padding:26px 22px}}
+</style>
+<section class="sec"><div class="wrap">
+  <div class="rv"><p class="eye">Why Choose Python Contracting</p><h2>Built on Clear Communication &amp; <em>Proven Process</em></h2></div>
+  <div class="grid odd" data-grid="why"></div>
+</div></section>
+<section class="sec far"><div class="wrap"><div class="rv"><p class="eye">How it works</p><h2>Our 4-Step <em>Residential Process</em></h2></div><ol class="steps" data-steps></ol></div></section>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(0,1.67fr) minmax(0,1fr);gap:26px 20px;margin-top:42px}
+.work figure{display:flex;flex-direction:column}.work .big{grid-row:1/3}
+.work .slot{aspect-ratio:4/3}.work .big .slot{aspect-ratio:auto;flex:1}
+figcaption b{color:var(--gold);font-weight:700;margin-right:6px}
+.work figcaption,.folio figcaption{font-size:14px;line-height:1.5;margin-top:10px;color:var(--mute);font-weight:500}
+@media(max-width:760px){.work{grid-template-columns:minmax(0,1fr)}.work .big{grid-row:auto}.work .big .slot{aspect-ratio:15/16;flex:none}}
+</style>
+<section class="sec far"><div class="wrap">
+  <div class="rv"><p class="eye">Our work</p><h2>Recent Work Across the <em>Lower Mainland</em></h2><p class="lead">Take a closer look at our residential renovations and commercial tenant improvements.</p></div>
+  <div class="work">
+    <figure class="big"><div class="slot tilt" style="--at:50% 40%"><img src="kitchen-teal.jpg" alt="Kitchen with teal tile backsplash, white shaker cabinets and lit wood shelves" loading="lazy"></div><figcaption><b>Residential</b> Kitchen with teal tile and lit shelves</figcaption></figure>
+    <figure><div class="slot tilt" style="--i:1"><img src="final.jpg" alt="Aspire Clinic + Pharmacy reception desk" loading="lazy"></div><figcaption><b>Medical TI</b> Aspire Clinic + Pharmacy reception</figcaption></figure>
+    <figure><div class="slot tilt" style="--i:1;--at:50% 42%"><img src="master-bath.jpg" alt="Primary bathroom with a vaulted ceiling, arched window and stone vanity" loading="lazy"></div><figcaption><b>Residential</b> Primary bathroom with a vaulted ceiling</figcaption></figure>
+  </div>
+  <div class="btns rv"><a class="btn ghost" href="#portfolio">View Full Portfolio</a></div>
+</div></section>
+</div>
+
+<!-- ======================= ABOUT ======================= -->
+<div class="view" id="v-about" hidden>
+<style>
+.ph{padding:140px 0 100px;background:linear-gradient(150deg,#17452f,var(--bg) 62%)}
+.ph .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:72px;align-items:center}
+.ph h1{font-size:clamp(34px,4.1vw,59px)}.ph .slot{aspect-ratio:1}
+.ph .lead{max-width:34em}
+.quote{padding:114px 0}
+.quote blockquote{max-width:1000px}
+.quote blockquote p{font:500 clamp(21px,2.1vw,30px)/1.5 Figtree,sans-serif;letter-spacing:-.022em}.quote blockquote p+p{margin-top:.9em}
+.quote footer{all:unset;display:block;margin-top:32px;font-weight:500}.quote footer b{display:block;font:500 26px/1.4 Figtree,sans-serif;letter-spacing:-.022em;color:#14593b}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:44px}
+.split article{padding:40px 36px;border-radius:8px;background:linear-gradient(165deg,#1b4a35,#123326)}
+.split article+article{background:linear-gradient(165deg,#cfe3c6,#b5d1ad);color:#0f2b20}
+.split small{font-size:14px;font-weight:700;color:var(--gold)}.split article+article small{color:#1d5a3f}
+.split h3{font:500 clamp(26px,2.5vw,34px)/1.2 Figtree,sans-serif;letter-spacing:-.022em;margin:8px 0 14px}.split p{font-weight:500}
+@media(max-width:900px){.ph{padding:104px 0 72px}.ph .wrap,.split{grid-template-columns:minmax(0,1fr);gap:40px}.split{gap:16px}.split article{padding:28px 24px}.ph .slot{aspect-ratio:4/3}.quote{padding:80px 0}}
+</style>
+<section class="ph"><div class="wrap"><div class="rv"><p class="eye">About Python Contracting Ltd.</p><h1>Precision Craftsmanship for Inspired Homes &amp; <em>High-Performing Workspaces.</em></h1><p class="lead">Based in Langley and serving the Lower Mainland, we bridge the gap between luxury residential renovations and complex commercial tenant improvements.</p><div class="btns"><a class="btn" href="#contact">Start Your Project</a><a class="btn ghost" href="#portfolio">View Our Work</a></div></div>
+  <div class="slot tilt" style="--at:50% 70%"><img src="waiting.jpg" alt="Clinic waiting area with oak trim and a round marble table"></div></div></section>
+<section class="about" data-story></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><h2 class="rv">The Python <em>Standard</em></h2><div class="grid odd" data-grid="standard"></div></div></section>
+<section class="sec far"><div class="wrap"><h2 class="rv">Two Sectors, <em>One Commitment</em></h2><div class="split">
+  <article class="rv"><small>For Homeowners</small><h3>Stress-Free Renovations</h3><p>Your home is your most personal investment. Whether we are reimagining a kitchen, building a legal suite, or executing a full-home transformation, we protect your property, maintain a clean job site, and communicate daily until your final walkthrough.</p></article>
+  <article class="rv" style="--i:1"><small>For Business &amp; Clinic Owners</small><h3>Turnkey Tenant Improvements</h3><p>Every week your doors stay closed costs you revenue. Specializing in medical clinics, wellness centers, retail, and modern offices, we fast-track build-outs with strict attention to acoustic privacy, accessibility, workflow efficiency, and lease deadlines.</p></article></div></div></section>
+<section class="quote lite" style="margin-top:114px"><div class="wrap"><blockquote class="rv"><p>“Over the past six years in the construction industry, I’ve seen firsthand that the biggest frustration for both homeowners and business owners isn’t the build itself—it’s poor communication and unpredictable timelines. I founded Python Contracting Ltd. to change that experience.</p><p>Whether we are transforming a family’s home or building a medical clinic on a tight lease deadline, our promise is simple: clear budgets, strict code and permit management, and craftsmanship we’re proud to put our name on.”</p><footer><b>Lovepreet Singh</b>Founder &amp; Principal, Python Contracting Ltd.</footer></blockquote></div></section>
+</div>
+
+<!-- ======================= RESIDENTIAL ======================= -->
+<div class="view" id="v-residential" hidden>
+<style>
+.inside{height:560vh;position:relative}
+.inside .stage{background:#123326 url(walk-bath.jpg) 45% 45%/cover}
+.inside .shade{opacity:1;background:linear-gradient(94deg,rgba(7,30,21,.95),rgba(7,30,21,.82) 28%,rgba(7,30,21,.42) 45%,transparent 64%),linear-gradient(180deg,rgba(7,30,21,.55),transparent 18%)}
+.inside .intro,.inside .intro .eye{color:var(--ink)}.inside .intro .eye{color:var(--gold)}.inside .intro .btn{background:var(--gold);color:#12301f}
+.inside .cue{color:#fff;text-shadow:0 1px 10px #06180f,0 0 3px #06180f}.inside .shade.up{display:none}
+@media(max-width:760px){.inside{height:500vh}.inside .shade{background:linear-gradient(0deg,rgba(7,30,21,.95),rgba(7,30,21,.8) 34%,transparent 62%),linear-gradient(180deg,rgba(7,30,21,.7),transparent 20%)}.inside .shade.up{display:block;opacity:0;background:linear-gradient(180deg,rgba(7,30,21,.93),rgba(7,30,21,.72) 30%,transparent 50%)}.inside .ch h2{white-space:normal}}
+</style>
+<section class="inside" id="inside" aria-label="Step inside a finished home"><div class="stage" id="istage">
+  <canvas id="iroom" role="img" aria-label="A walk from a primary bathroom into a tiled shower, past a soaker tub, to a kitchen"></canvas>
+  <div class="shade" id="ishade"></div><div class="shade up" id="ishade2"></div><div class="bar" id="ibar"></div>
+  <div class="tx intro" data-a="-1" data-b=".13"><p class="eye">Residential Construction</p><h1>Thoughtful Home Renovations <em>Built Around Your Life.</em></h1><p>We turn dated layouts into functional, modern living spaces—with transparent pricing, daily communication, and respect for your home.</p><div class="btns"><a class="btn" href="#contact">Get a Residential Estimate</a></div></div>
+  <div class="tx ch" data-a=".31" data-b=".46"><p class="eye">Showers</p><h2>Waterproof<br><em>tilework.</em></h2><p>Crafted for daily durability and timeless style.</p></div>
+  <div class="tx ch" data-a=".56" data-b=".70"><p class="eye">Bathrooms</p><h2>Spa-like<br><em>bathrooms.</em></h2><p>Stress-free project management, clean job sites, and lasting craftsmanship.</p></div>
+  <div class="tx ch" data-a=".82" data-b="2"><p class="eye">Kitchens</p><h2>Modern<br><em>kitchens.</em></h2><p>Custom cabinetry, quartz and stone countertops, structural wall removals and lighting upgrades.</p></div>
+  <div class="cue" id="icue">SCROLL TO STEP INSIDE</div>
+</div></section>
+<section class="sec"><div class="wrap"><h2 class="rv">Core Residential <em>Services</em></h2><div class="grid" style="--n:2" data-grid="res"></div></div></section>
+<section class="sec far"><div class="wrap"><h2 class="rv">Our 4-Step <em>Residential Process</em></h2><ol class="steps" data-steps></ol></div></section>
+<section class="sec far"><div class="wrap"><div class="work">
+  <figure class="big"><div class="slot tilt" style="--at:50% 45%"><img src="tub-glass.jpg" alt="Bathroom with a glass-screened tub, stone-look tile and a wood vanity" loading="lazy"></div><figcaption><b>Residential</b> Glass-screened tub and wood vanity</figcaption></figure>
+  <figure><div class="slot tilt" style="--i:1;--at:50% 72%"><img src="long-vanity.jpg" alt="Long wood vanity with a veined quartz counter" loading="lazy"></div><figcaption><b>Residential</b> Long vanity with a veined counter</figcaption></figure>
+  <figure><div class="slot tilt" style="--i:1;--at:50% 45%"><img src="bath-1.jpg" alt="Bathroom with a round backlit mirror and stone-look counter" loading="lazy"></div><figcaption><b>Residential</b> Round backlit mirror</figcaption></figure>
+</div><div class="btns rv"><a class="btn ghost" href="#portfolio">View Full Portfolio</a></div></div></section>
+</div>
+
+<!-- ======================= COMMERCIAL ======================= -->
+<div class="view" id="v-commercial" hidden>
+<section class="ph"><div class="wrap"><div class="rv"><p class="eye">Commercial Tenant Improvements</p><h1>Turnkey Medical Clinics &amp; Commercial Spaces <em>Delivered on Schedule.</em></h1><p class="lead">We partner with doctors, healthcare practitioners, and business owners across the Lower Mainland to build compliant, high-performing workspaces without costly delays.</p><div class="btns"><a class="btn" href="#contact">Discuss Your Commercial Space</a></div></div>
+  <div class="slot tilt"><img src="clinic-desk-2.jpg" alt="Clinic reception desk with dark wood slats and under-lighting"></div></div></section>
+<section class="sec"><div class="wrap"><h2 class="rv">Specialized <em>Sectors</em></h2><div class="grid odd" data-grid="com"></div></div></section>
+<style>.film .slot{aspect-ratio:16/9;margin-top:0}.film p{margin-top:12px;font-size:14px;color:var(--mute);font-weight:500}.film p b{color:var(--gold);margin-right:6px}</style>
+<section class="sec film"><div class="wrap"><div class="slot"><video src="aspire-wide.mp4" poster="aspire-wide.jpg" muted loop playsinline preload="none" aria-label="Moving view across the Aspire Clinic + Pharmacy reception and pharmacy"></video></div><p><b>Medical TI</b> Aspire Clinic + Pharmacy, reception and pharmacy</p></div></section>
+<section class="two lite" style="margin-top:114px"><div class="wrap"><h2 class="rv">Why Business &amp; Clinic Owners <em>Trust Us</em></h2><div class="pair" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))" id="trust"></div></div></section>
+<section class="sec"><div class="wrap"><div class="work" style="margin-top:0">
+  <figure class="big"><div class="slot tilt" style="--at:50% 60%"><img src="washroom-art.jpg" alt="Clinic washroom with sage tile, textured wallpaper and an oak vanity" loading="lazy"></div><figcaption><b>Medical TI</b> Patient washroom in sage tile and oak</figcaption></figure>
+  <figure><div class="slot tilt" style="--i:1;--at:50% 60%"><img src="exam-1.jpg" alt="Exam room with treatment bed and wall-mounted instruments" loading="lazy"></div><figcaption><b>Medical TI</b> Exam room</figcaption></figure>
+  <figure><div class="slot tilt" style="--i:1"><img src="clinic-sink.jpg" alt="Clinic room with blue-grey cabinets, wood uppers and a sink" loading="lazy"></div><figcaption><b>Medical TI</b> Clinic room millwork and sink</figcaption></figure>
+</div><div class="btns rv"><a class="btn ghost" href="#portfolio">View Full Portfolio</a></div></div></section>
+</div>
+
+<!-- ======================= PORTFOLIO ======================= -->
+<div class="view" id="v-portfolio" hidden>
+<style>
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.fil button{min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:600 14px Figtree,sans-serif;cursor:pointer;transition:.3s}
+.fil button:hover{border-color:var(--gold)}.fil [aria-pressed=true]{background:var(--gold);color:#12301f}
+.folio{columns:3;column-gap:20px;margin-top:40px}
+.folio figure{break-inside:avoid;margin-bottom:28px}.folio .slot{aspect-ratio:var(--ar)}
+@media(max-width:900px){.folio{columns:2}}@media(max-width:560px){.folio{columns:1}}
+</style>
+<section class="ph" style="padding-bottom:60px"><div class="wrap" style="display:block"><p class="eye">Portfolio</p><h1>Recent Work Across the <em>Lower Mainland</em></h1><p class="lead">Take a closer look at our residential renovations and commercial tenant improvements.</p>
+  <div class="fil" id="fil" role="group" aria-label="Filter projects"></div></div></section>
+<section><div class="wrap"><div class="folio" id="folio"></div></div></section>
+</div>
+
+<style>
+.cta{margin-top:114px;padding:114px 0;background:var(--bg2);border-top:1px solid var(--line)}
+.cta>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:start}
+.cta .lead{max-width:32em;margin:24px 0 28px}
+.info{font-weight:600;line-height:1.55}.info a{display:block;width:fit-content;padding:8px 0}.info a:hover{color:var(--gold)}.info p{padding:8px 0}
+.card{border:1px solid rgba(230,196,134,.32);border-radius:8px;padding:36px;background:linear-gradient(165deg,#1f5a40,#174330 55%,#123326)}
+.card h3{font:500 clamp(28px,2.5vw,36px)/1.22 Figtree,sans-serif;letter-spacing:-.022em;margin-bottom:18px}
+.card ul{list-style:none;margin:0;padding:0}
+.card li{padding:14px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.55;font-weight:500;color:var(--mute)}
+.card li b{display:block;font-weight:700;color:#fff}
+.card .btn{width:100%;min-height:52px;margin-top:20px}
+.site{background:var(--bg2);border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding:30px 0}
+.site .desc{max-width:52ch;line-height:1.55}
+.site a.by{padding:12px 0}.site a.by:hover{color:var(--gold)}
+@media(max-width:900px){.cta{margin-top:84px;padding:84px 0}.cta>.wrap{grid-template-columns:minmax(0,1fr);gap:44px}.card{padding:28px 22px}.site .wrap{flex-direction:column;align-items:flex-start}}
+</style>
+<section class="cta" id="contact"><div class="wrap">
+  <div><div class="rv"><p class="eye">Contact</p><h2 id="ctaH"></h2></div>
+    <p class="lead rv" style="--i:1" id="ctaP"></p>
+    <address class="info rv" style="--i:2;font-style:normal"><a href="tel:+16044419760">604 441 9760</a><a href="mailto:info@pythoncontracting.ca">info@pythoncontracting.ca</a><p>409-8117 200 St, Langley, British Columbia, Canada</p></address></div>
+  <div class="card rv" style="--i:1"><p class="eye">Every build comes with</p><h3>One standard,<br>start to finish</h3>
+    <ul><li><b>Licensed &amp; Insured</b>Full Commercial &amp; Residential Liability</li><li><b>WorkSafeBC Compliant</b></li><li><b>Permits &amp; Code Management</b>Municipal, Strata &amp; Healthcare Standards</li><li><b>Transparent Fixed-Scope Proposals</b></li></ul>
+    <a class="btn" id="ctaB" href="mailto:info@pythoncontracting.ca"></a></div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap"><a class="logo" href="#home" aria-label="Python Contracting, home"><img class="m" src="mark.png" alt="" width="172" height="240"><div><img class="w" src="word.png" alt="Python" width="400" height="63"><span>CONTRACTING</span></div></a><span class="desc">Renovation and construction company based in British Columbia, Canada, specializing in residential home renovations and commercial tenant improvements.</span><a class="by" href="https://www.instagram.com/buildwithakashhans/">Crafted by Vainqueur Agency</a></div></footer>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","name":"Python Contracting Ltd.","telephone":"+1-604-441-9760","email":"info@pythoncontracting.ca","address":{"@type":"PostalAddress","streetAddress":"409-8117 200 St","addressLocality":"Langley","addressRegion":"BC","addressCountry":"CA"},"areaServed":["Fraser Valley","Lower Mainland","Greater Vancouver"],"founder":{"@type":"Person","name":"Lovepreet Singh"}}</script>
+
+<script>
+{
+const $=i=>document.getElementById(i), all=(s,r=document)=>[...r.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), seg=(p,a,b)=>clamp((p-a)/(b-a)), ez=t=>t*t*(3-2*t);
+
+/* ---------- content that repeats ---------- */
+const story=`<div class="wrap"><div><div class="rv"><p class="eye">Our Story &amp; Dual Expertise</p><h2>Built on Site.<br><em>Driven by Process.</em></h2></div>
+<p class="lead first rv" style="--i:1">At Python Contracting Ltd., we believe great construction starts long before the first hammer swings—it starts with clear planning, transparent budgets, and respect for the people who will live or work in the space.</p>
+<p class="lead rv" style="--i:1">Operating across Fraser Valley and the Greater Vancouver area, our company was built around two distinct specialties: custom residential renovations and commercial tenant improvements, including specialized medical, dental, and healthcare clinics as well as professional offices.</p>
+<p class="lead rv" style="--i:1">While most contractors focus on only one side of the industry, our dual expertise is our clients' biggest advantage. Homeowners benefit from the strict scheduling, code compliance, and project management discipline required in commercial builds. Business owners and healthcare practitioners benefit from the fine finishing, architectural detail, and personal care we bring to custom homes.</p>
+<dl class="stats rv" style="--i:2"><div><dt>In the construction industry</dt><dd><span data-n="6">6</span> yrs</dd></div><div><dt>Specialties, one standard</dt><dd><span data-n="2">2</span></dd></div><div><dt>Point of contact, start to handover</dt><dd><span data-n="1">1</span></dd></div></dl></div>
+<div class="slot tilt"><video src="aspire-tall.mp4" poster="aspire-tall.jpg" muted loop playsinline preload="none" aria-label="Aspire Clinic + Pharmacy reception desk"></video></div></div>`;
+all('[data-story]').forEach(e=>e.innerHTML=story);
+const trust=['Licensed & Insured','WorkSafeBC Compliant','Permits & Code Management','Transparent Fixed-Scope Proposals'];
+$('marq').innerHTML=[0,1,2,3].map(k=>trust.map(w=>`<span${k?' aria-hidden="true"':''}>${w}</span>`).join('')).join('');
+const grids={
+why:[['Predictable Budgets','Detailed line-item estimates before work begins so you never face surprise markups mid-project.'],['Schedule Discipline','We apply commercial-grade scheduling to every project—whether you\'re moving back into your kitchen or opening clinic doors to patients.'],['End-to-End Execution','One dedicated point of contact from design coordination and city permits to final inspections and handover.']],
+standard:[['Transparent Budgets & Clear Scopes','No hidden markups or surprise fees. From initial feasibility and space planning to final material sign-off, we lock in a clear scope so you know exactly what your investment covers from day one.'],['Permit & Code Fluency','Navigating municipal permits, strata approvals, and strict healthcare or commercial building codes can stall a project before it begins. We coordinate directly with architects, engineers, and city inspectors to keep your timeline moving.'],['Single-Point Accountability','From demolition and framing to specialized plumbing, HVAC, millwork, and final finishes, our vetted trades and site supervisors manage every phase under one roof—delivering updates you never have to chase.']],
+res:[['Kitchen & Bathroom Remodels','Custom cabinetry, quartz and stone countertops, structural wall removals, lighting upgrades, and waterproof tilework crafted for daily durability and timeless style.'],['Full-Home Renovations','Complete interior transformations including flooring, millwork, layout reconfigurations, window/door replacements, and structural upgrades managed seamlessly under one roof.'],['Legal Basement Suites & Secondary Suites','Maximize your property value and rental income. We handle municipal permits, fire-separation drywall, soundproofing, separate entrances, and full kitchen/bath installations.'],['Home Additions & Structural Upgrades','Expand your square footage with seamless additions, open-concept load-bearing beam installations, and exterior upgrades built to BC Building Code standards.']],
+com:[['Medical, Dental & Healthcare Clinics','We understand the technical demands of healthcare facilities—including exam room plumbing, specialized HVAC/ventilation, acoustic soundproofing for patient privacy, X-ray/lead-lined room prep, and wheelchair-accessible washrooms.'],['Wellness, Physio & Aesthetic Studios','Welcoming reception areas, custom millwork, calming lighting design, and efficient treatment-room layouts tailored to patient flow and brand identity.'],['Office & Retail Build-Outs','From raw shell spaces (“grey shell” to turnkey) to modern office refreshes, we execute framing, glazing, electrical/data infrastructure, flooring, and commercial finishes cleanly and efficiently.']]};
+all('[data-grid]').forEach(g=>g.innerHTML=grids[g.dataset.grid].map(([h,t],i)=>`<div class="cell" data-rv style="--i:${i%3}"><div><small>0${i+1}</small><h3>${h}</h3><p>${t}</p></div></div>`).join(''));
+const steps=[['On-Site Consultation','We walk your home, listen to your goals, and evaluate structural feasibility and budget.'],['Detailed Scope & Proposal','You receive a transparent, itemized quote and realistic construction timeline.'],['Permits & Construction','We handle city or strata approvals, protect your living areas, and provide consistent progress updates.'],['Final Walkthrough','We inspect every detail together to ensure complete satisfaction before sign-off.']];
+all('[data-steps]').forEach(o=>o.innerHTML=steps.map(([h,t],i)=>`<li class="rv" style="--i:${i}"><b aria-hidden="true">0${i+1}</b><h3>${h}</h3><p>${t}</p></li>`).join(''));
+$('trust').innerHTML=[['Lease-Deadline Driven','We structure our construction schedule around your lease commencement and target opening date.'],['Permit & Code Expertise','Experienced working alongside architects, mechanical/electrical engineers, and municipal building inspectors across Langley, Surrey, Burnaby, and Greater Vancouver.'],['Landlord & Strata Coordination','We manage building rules, after-hours noisy work windows, insurance certificates, and fire-safety sign-offs so you can focus on launching your business.']].map(([h,t],i)=>`<div class="rv" style="--i:${i}"><h3 style="margin-top:0">${h}</h3><p>${t}</p></div>`).join('');
+
+/* ---------- portfolio: add a photo by adding a line [file, tag, caption, shape] ---------- */
+const R='Residential',M='Medical TI',K='Commercial';
+const photos=[['final.jpg',M,'Aspire Clinic + Pharmacy reception','4/3'],['master-bath.jpg',R,'Primary bathroom with a vaulted ceiling','3/4'],['kitchen-teal.jpg',R,'Kitchen with teal tile and lit shelves','10/11'],['marble-shower.jpg',R,'Walk-in shower with large-format tile','3/4'],['clinic-desk-2.jpg',M,'Clinic reception desk, nearing completion','4/3'],['bath-1.jpg',R,'Bathroom with a tiled walk-in shower','3/4'],['soaker-tub.jpg',R,'Freestanding soaker tub','4/5'],['washroom-pink.jpg',M,'Clinic washroom in rose tile','3/4'],['long-vanity.jpg',R,'Long vanity with a veined counter','3/4'],['waiting.jpg',M,'Clinic waiting area','3/4'],['tub-glass.jpg',R,'Glass-screened tub and wood vanity','1/1'],['clinic-sink.jpg',M,'Clinic room millwork and sink','4/3'],['slate-shower.jpg',R,'Dark tiled shower with a glass door','5/7'],['staff-kitchen.jpg',K,'Staff kitchen','3/4'],['washroom-art.jpg',M,'Clinic washroom in sage tile and oak','3/4'],['bath-2.jpg',R,'Vanity with a backlit mirror','3/4'],['exam-1.jpg',M,'Exam room','3/4'],['loft-tub.jpg',R,'Tub and shower under a sloped ceiling','3/4'],['quartz-vanity.jpg',R,'Wood vanity with a quartz counter','3/4'],['workstation.jpg',K,'Slatted oak workstation','3/4'],['clinic-desk-1.jpg',M,'Reception desk from the entry side','4/3'],['exam-station.jpg',M,'Exam room workstation','3/4'],['exam-2.jpg',M,'Exam room with treatment bed','3/4']];
+$('folio').innerHTML=photos.map(([f,t,c,a])=>`<figure data-t="${t}"><div class="slot tilt" style="--ar:${a}"><img src="${f}" alt="${c}" loading="lazy"></div><figcaption><b>${t}</b> ${c}</figcaption></figure>`).join('');
+$('fil').innerHTML=['All',R,M,K].map((t,i)=>`<button aria-pressed="${!i}">${t}</button>`).join('');
+$('fil').onclick=e=>{const b=e.target.closest('button');if(!b)return;all('button',$('fil')).forEach(x=>x.setAttribute('aria-pressed',x===b));all('figure',$('folio')).forEach(f=>f.hidden=b.textContent!=='All'&&f.dataset.t!==b.textContent)};
+
+/* ---------- reveals, count-up, tilt, video ---------- */
+const count=el=>{const n=+el.dataset.n,t0=performance.now();if(still)return;const f=t=>{const k=clamp((t-t0)/1300);el.textContent=Math.round(n*(1-(1-k)**4));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const seen=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');all('[data-n]',e.target).forEach(count);seen.unobserve(e.target)}},{threshold:.1,rootMargin:'0px 0px -4% 0px'});
+all('.rv,.slot,[data-rv]').forEach(e=>seen.observe(e));
+const play=new IntersectionObserver(es=>{for(const {target:v,isIntersecting:on} of es)if(on&&!still){v.muted=true;v.play().catch(()=>{})}else v.pause()},{threshold:.15});
+all('video').forEach(v=>play.observe(v));
+if(matchMedia('(hover:hover)').matches&&!still)all('.tilt').forEach(s=>{
+  s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect();s.classList.add('live');s.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*9+'deg');s.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*7+'deg')});
+  s.addEventListener('pointerleave',()=>{s.classList.remove('live');s.style.setProperty('--ry','0deg');s.style.setProperty('--rx','0deg')})});
+
+/* ---------- pages ---------- */
+const ctas={
+home:['Ready to Plan Your <em>Renovation or Build-Out?</em>','Schedule a site visit with founder Lovepreet Singh to discuss your scope, timeline, and budget.','Book Your Site Consultation'],
+about:['Have a residential renovation or commercial <span style="white-space:nowrap">build-out</span> <em>in mind?</em>','Let’s discuss your timeline, budget, and vision with a no-obligation consultation.','Book a Consultation'],
+residential:['Ready to Plan Your <em>Renovation?</em>','Schedule a site visit with founder Lovepreet Singh to discuss your scope, timeline, and budget.','Get a Residential Estimate'],
+commercial:['Leasing a New Space or <em>Upgrading Your Clinic?</em>','Send us your floor plan or lease details for a pre-construction consultation and budget assessment.','Request a Commercial Proposal']};
+ctas.portfolio=ctas.about;
+let page='home';const top=$('top');
+const setMenu=o=>{$('links').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)};
+function show(n){page=n;all('.view').forEach(v=>v.hidden=v.id!=='v-'+n);
+  all('.lk').forEach(l=>l.getAttribute('href')==='#'+n?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));
+  const [h,p,b]=ctas[n];$('ctaH').innerHTML=h;$('ctaP').textContent=p;$('ctaB').textContent=b;
+  const kind=n==='residential'?'Residential':n==='commercial'?'Commercial or medical':'';
+  $('ctaB').href='mailto:info@pythoncontracting.ca?subject='+encodeURIComponent(b)+'&body='+encodeURIComponent(`Name:\nPhone:\nProject type: ${kind}\nAddress or area:\nApproximate square footage:\nBudget range:\nTarget start or opening date:\nDetails:\n`);
+  if(n==='home'){H1.boot()}else if(n==='residential'){H2.boot()}else top.classList.add('solid')}
+function route(){const h=location.hash.slice(1)||'home';
+  if(ctas[h]){show(h);scrollTo(0,0);return}
+  if(h==='specialties'&&page!=='home')show('home');
+  const t=$(h);if(t)t.scrollIntoView({behavior:still?'auto':'smooth'})}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!e.target.closest('.pill')||a)setMenu(false);
+  if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}});
+$('menu').onclick=()=>setMenu(!$('links').classList.contains('open'));
+addEventListener('keydown',e=>e.key==='Escape'&&setMenu(false));
+addEventListener('hashchange',route);
+
+/* ---------- 3D scenes ----------
+   Hero: shell.jpg (bare room), plate.jpg (floor and walls in), final.jpg (finished clinic).
+     time1.png / time2.png say when each pixel is built: 16-bit time in red+green, layer mask in blue
+     (time1: shell to plate, desk layer. time2: plate to final, lamps and monitors layer).
+   Residential: four photos treated as real rooms, so the camera can walk into them. */
+const VS=`#version 300 es
+in vec2 a;out vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}`;
+const FS=`#version 300 es
+precision highp float;in vec2 v;out vec4 o;
+uniform sampler2D A,B,C,S,T;uniform vec2 win,foc;uniform vec3 cam;uniform float p,lit,lod;
+const vec2 c0=vec2(.5,.573);const ivec2 M=ivec2(2047,1535);
+vec2 one(sampler2D t,ivec2 i){vec3 c=texelFetch(t,clamp(i,ivec2(0),M),0).rgb;return vec2((c.r*65280.+c.g*255.)/65535.,c.b);}
+/* time (x) and mask (y), read at 16-bit precision so every edge glides */
+vec2 when(sampler2D t,vec2 s){vec2 q=s*vec2(2048.,1536.)-.5,f=fract(q);ivec2 i=ivec2(floor(q));
+  vec2 r=mix(mix(one(t,i),one(t,i+ivec2(1,0)),f.x),mix(one(t,i+ivec2(0,1)),one(t,i+ivec2(1,1)),f.x),f.y);return vec2(.05+.9*r.x,r.y);}
+float rev(float t){return smoothstep(t-.002,t+.022,p);}
+float glow(float t){float k=(p-t-.009)/.012;return exp(-k*k);}
+float smax(float a,float b){float h=clamp(.5+.5*(a-b)/.02,0.,1.);return mix(b,a,h)+.02*h*(1.-h);}
+float room(vec2 s){float x=s.x*2048.,y=s.y*1536.;
+  float d=smax(.142857,.363-x*.000418);d=smax(d,.1429+(x-1472.)*.000253);d=smax(d,(y-880.)*.000616);return smax(d,(880.-y)*.000267);}
+float desk(vec2 s){float x=s.x*2048.;return x<1000.?mix(.415,.351,clamp(x/1000.,0.,1.)):mix(.351,.265,clamp((x-1000.)/492.,0.,1.3));}
+vec2 at(vec2 s,float z){return c0+(s-c0)*(1.-cam.z*z)+cam.xy*z;}
+void main(){vec2 s=foc+(v-.5)*win,u=s,f=s;
+  for(int i=0;i<7;i++)u=at(s,room(u));
+  vec2 t1=when(S,u),t2=when(T,u);
+  float m3=max(max(when(T,u+vec2(.004,0)).y,when(T,u-vec2(.004,0)).y),max(when(T,u+vec2(0,.005)).y,when(T,u-vec2(0,.005)).y));
+  float hide=clamp(max(t1.y*1.4,max(t2.y,m3)*3.),0.,1.),rb=rev(t1.x),rc=rev(t2.x)*(1.-hide)*step(t2.x,.944);
+  vec3 a=textureLod(A,u,lod).rgb,b=textureLod(B,u,lod).rgb,c=textureLod(C,u,lod).rgb,l=vec3(.72,.92,.62);
+  vec3 k=mix(mix(a,b,rb),c,rc)+l*(.15*glow(t1.x)+.13*glow(t2.x)*(1.-hide)*smoothstep(.05,.2,length(b-c)));
+  f=at(s,mix(.19,.355,smoothstep(.36,.5,s.y)));t2=when(T,f);k=mix(k,textureLod(C,f,lod).rgb+l*.12*glow(t2.x),t2.y*rev(t2.x));
+  f=s;for(int i=0;i<5;i++)f=at(s,desk(f));
+  t1=when(S,f);t2=when(T,f);k=mix(k,textureLod(C,f,lod).rgb+l*.12*glow(t2.x),t1.y*rev(t2.x));
+  k*=mix(vec3(.95,.99,.95),vec3(1.05,1.03,.99),lit);o=vec4(k,1.);}`;
+/* a photo as a room: far wall at one depth, side walls, floor and ceiling running to the viewer */
+const FS2=`#version 300 es
+precision highp float;in vec2 v;out vec4 o;
+uniform sampler2D A,B;uniform vec2 wa,wb,fa,fb,ma,mb;uniform vec4 ra,rb;uniform vec3 ca,cb;uniform float x,la,lb;
+vec3 inside(sampler2D t,vec2 win,vec2 foc,vec2 vp,vec4 r,vec3 c,float lod){vec2 s=foc+(v-.5)*win,d=s-vp;
+  float k=max(max(d.x/(r.z-vp.x),d.x/(r.x-vp.x)),max(d.y/(r.w-vp.y),d.y/(r.y-vp.y))),z=k/6.;z=z/(1.+c.z*z);
+  float h=clamp(.5+.5*(z-.16667)/.03,0.,1.);z=mix(.16667,z,h)+.03*h*(1.-h);
+  return textureLod(t,vp+d*(1.-c.z*z)+c.xy*z,lod).rgb;}
+void main(){vec3 a=inside(A,wa,fa,ma,ra,ca,la);if(x>0.)a=mix(a,inside(B,wb,fb,mb,rb,cb,lb),x);o=vec4(a,1.);}`;
+
+function Scene(canvas,box,frag,files,names,vars){
+  const s={W:1,H:1,q:1,cur:-1,last:-1,ready:false,dead:false,U:{}};let gl,slow=0;
+  s.size=()=>{s.W=box.clientWidth||1;s.H=box.clientHeight||1;const r=Math.min(devicePixelRatio||1,s.W<s.H?2:1.6)*s.q;canvas.width=Math.round(s.W*r);canvas.height=Math.round(s.H*r);if(gl)gl.viewport(0,0,canvas.width,canvas.height);s.last=-1};
+  /* if a phone can't hold 45+ frames a second, draw fewer pixels rather than stutter */
+  s.watch=dt=>{if(!s.ready||dt>120)return;slow=slow*.92+(dt>23?1:0)*.08;if(slow>.6&&s.q>.55){s.q*=.82;slow=0;s.size()}};
+  const wait=()=>new Promise(r=>requestAnimationFrame(r));
+  s.boot=async()=>{if(s.started)return;s.started=true;try{
+    gl=s.gl=canvas.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});if(!gl)throw 'no webgl2';
+    const pr=gl.createProgram();for(const [t,c] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,frag]]){const h=gl.createShader(t);gl.shaderSource(h,c);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(h);gl.attachShader(pr,h)}
+    gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const l=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+    for(const n of [...names,...vars])s.U[n]=gl.getUniformLocation(pr,n);
+    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
+    const pics=await Promise.all(files.map(async f=>{const b=await(await fetch(f)).blob(),i=new Image();i.src=URL.createObjectURL(b);await i.decode();return i}));
+    for(let i=0;i<pics.length;i++){await wait();const data=files[i].endsWith('.png');gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,pics[i]);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      if(data){gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST)}else{gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}
+      if(names[i])gl.uniform1i(s.U[names[i]],i);URL.revokeObjectURL(pics[i].src)}
+    s.ready=true;s.size();canvas.classList.add('on')
+  }catch(e){console.log('3D scene off:',e);s.dead=true;s.last=-1;canvas.remove()}};
+  return s}
+
+/* camera path through key positions, eased as one continuous curve so it never stops and starts */
+function curve(K){const n=K.length,D=K[0].length,S=[],Q=[];
+  for(let i=0;i<n-1;i++)S.push(K[i].map((v,j)=>j?(K[i+1][j]-v)/(K[i+1][0]-K[i][0]):0));
+  for(let i=0;i<n;i++)Q.push(K[i].map((_,j)=>{if(!j||!i||i===n-1)return 0;const a=S[i-1][j],b=S[i][j];return a*b<=0?0:2*a*b/(a+b)}));
+  return p=>{let i=0;while(i<n-2&&p>K[i+1][0])i++;const a=K[i],b=K[i+1],h=b[0]-a[0],t=clamp((p-a[0])/h),t2=t*t,t3=t2*t;
+    return a.map((v,j)=>(2*t3-3*t2+1)*v+(t3-2*t2+t)*h*Q[i][j]+(3*t2-2*t3)*b[j]+(t3-t2)*h*Q[i+1][j])}}
+const cover=(ar,ph,s)=>ar>ph?[s,ph/ar*s]:[ar/ph*s,s];
+const texts=(list,p)=>{for(const e of list){const a=+e.dataset.a,b=+e.dataset.b,o=ez(Math.min(seg(p,a,a+.03),1-seg(p,b,b+.03)));e.style.opacity=o;e.style.visibility=o>.01?'visible':'hidden';e.style.transform=still?'':`translate3d(0,${(1-o)*18}px,0)`}};
+let ax=0,ay=0,mx=0,my=0;
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!still){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1}},{passive:true});
+
+/* hero: progress, look x, look y, window scale, then move right, down, forward in metres */
+const hero=$('hero'),rail=[...$('rail').children],htx=all('.tx',hero);
+const wide=curve([[0,.5,.6,.985,-.20,0,0],[.2,.5,.63,.965,.08,0,.45],[.42,.49,.47,.95,-.12,0,.45],[.55,.41,.38,.82,.05,0,.5],[.76,.51,.58,.94,.2,0,.75],[.95,.387,.53,.775,-.02,0,.42],[1,.385,.53,.77,.04,0,.5]]);
+const tall=curve([[0,.24,.5,.98,-.10,0,0],[.2,.44,.5,.965,.06,0,.35],[.42,.66,.5,.96,-.06,0,.42],[.56,.40,.45,.91,.06,0,.48],[.69,.45,.49,.95,.17,0,.62],[.78,.72,.5,.96,.12,0,.6],[.93,.405,.44,.87,0,0,.45],[1,.40,.43,.86,.05,0,.52]]);
+const H1=Scene($('room'),$('stage'),FS,['shell.jpg','plate.jpg','final.jpg','time1.png','time2.png'],['A','B','C','S','T'],['win','foc','cam','p','lit','lod']);
+H1.draw=p=>{const g=H1.gl,U=H1.U,[,fx,fy,s,tx,ty,tz]=(H1.W<H1.H?tall:wide)(p),[w,h]=cover(H1.W/H1.H,2048/1536,s);
+  g.uniform2f(U.win,w,h);g.uniform2f(U.foc,clamp(fx,w/2,1-w/2),clamp(fy,h/2,1-h/2));g.uniform3f(U.cam,(tx+ax*.07)*.708,(ty+ay*.05)*.944,tz);
+  g.uniform1f(U.p,p);g.uniform1f(U.lit,ez(seg(p,.46,.58)));g.uniform1f(U.lod,Math.max(0,Math.log2(w*2048/$('room').width)));g.drawArrays(g.TRIANGLES,0,3)};
+H1.paint=p=>{if(H1.ready)H1.draw(p);else if(H1.dead)$('stage').style.backgroundImage=`url(${p<.27?'shell':p<.6?'plate':'final'}.jpg)`;
+  texts(htx,p);$('cue').style.opacity=1-seg(p,.03,.06);$('rail').style.opacity=seg(p,.10,.14);$('bar').style.transform=`scaleX(${p})`;
+  const sw=H1.W<761?.065:.265;$('veil').style.opacity=1-seg(p,sw-.02,sw+.04);$('shade').style.opacity=seg(p,sw-.01,sw+.05);
+  const st=p<.27?0:p<.45?1:p<.6?2:p<.80?3:4;rail.forEach((l,i)=>l.classList.toggle('on',i===st));
+  top.classList.toggle('dark',p>sw+.01);top.classList.toggle('lit',p>sw+.02)};
+
+/* residential: [size, vanishing point, far wall x0 y0 x1 y1, how far to walk, look height on desktop, then on phones: look height, window, look across] in photo pixels */
+const rooms=[[[1536,2048],[695,890],[488,735,932,1172],1.75,.47,.5,.985,0],[[1536,2048],[895,850],[640,690,985,1372],1.35,.46,.5,.985,0],[[1536,2048],[760,980],[80,560,1500,1420],.9,.76,.60,.80,.62],[[1536,1690],[800,800],[120,160,1420,1400],.95,.43,.385,.75,.52]];
+const cuts=[.24,.50,.75],fade=.07,inside=$('inside'),itx=all('.tx',inside);
+const H2=Scene($('iroom'),$('istage'),FS2,['walk-bath.jpg','walk-shower.jpg','walk-tub.jpg','walk-kitchen.jpg'],[],['A','B','wa','wb','fa','fb','ma','mb','ra','rb','ca','cb','x','la','lb']);
+H2.draw=p=>{const g=H2.gl,U=H2.U;let i=0;while(i<3&&p>=cuts[i]+fade/2)i++;const j=Math.min(3,i+1),mixv=i<3?ez(seg(p,cuts[i]-fade/2,cuts[i]+fade/2)):0;
+  [[i,'a'],[j,'b']].forEach(([n,c])=>{const [[w0,h0],[vx,vy],r,go,ld,lp,sp,xp]=rooms[n],from=n?cuts[n-1]-fade/2:0,to=n<3?cuts[n]+fade/2:1,t=(p-from)/(to-from),phone=H2.W<H2.H;
+    const [w,h]=cover(H2.W/H2.H,w0/h0,phone?sp:.985),V=[vx/w0,vy/h0];
+    const fx=clamp(phone&&xp||V[0],w/2,1-w/2),fy=clamp(phone?lp:ld,h/2,1-h/2);
+    g.uniform1i(U[c.toUpperCase()],n);g.uniform2f(U['w'+c],w,h);g.uniform2f(U['f'+c],fx,fy);g.uniform2f(U['m'+c],V[0],V[1]);g.uniform4f(U['r'+c],r[0]/w0,r[1]/h0,r[2]/w0,r[3]/h0);
+    const k=clamp(t);g.uniform3f(U['c'+c],Math.sin(k*3.1)*.05+ax*.05,ay*.04,go*k*(.55+.45*k)+.02);g.uniform1f(U['l'+c],Math.max(0,Math.log2(w*w0/$('iroom').width)))});
+  g.uniform1f(U.x,mixv);g.drawArrays(g.TRIANGLES,0,3)};
+H2.paint=p=>{if(H2.ready)H2.draw(p);else if(H2.dead)$('istage').style.backgroundImage=`url(${['walk-bath','walk-shower','walk-tub','walk-kitchen'][cuts.filter(c=>p>c).length]}.jpg)`;
+  texts(itx,p);$('icue').style.opacity=1-seg(p,.02,.06);$('ibar').style.transform=`scaleX(${p})`;if(H2.W<761){const k=seg(p,.13,.24);$('ishade').style.opacity=1-k;$('ishade2').style.opacity=k}else $('ishade').style.opacity=1};
+
+/* ---------- corridor: homes, a pause, then clinics ---------- */
+const walk=$('walk'),world=$('world'),GAP=680;
+const homes=[['master-bath.jpg','Primary bathroom','3/4'],['kitchen-teal.jpg','Kitchen in teal tile','10/11'],['marble-shower.jpg','Walk-in shower','3/4'],['soaker-tub.jpg','Freestanding tub','4/5'],['tub-glass.jpg','Glass-screened tub','1/1'],['bath-1.jpg','Backlit vanity','3/4']];
+const clinics=[['waiting.jpg','Waiting area','3/4'],['washroom-pink.jpg','Patient washroom','3/4'],['exam-1.jpg','Exam room','3/4'],['workstation.jpg','Slatted oak workstation','3/4'],['washroom-art.jpg','Washroom in sage tile','3/4'],['clinic-desk-2.jpg','Reception desk, nearing completion','4/3']];
+const hall=[...homes,...clinics],zs=hall.map((_,i)=>-520-i*GAP-(i>=homes.length?GAP:0)),ends=zs[zs.length-1],ribN=Math.ceil(-ends/GAP)+2;
+world.innerHTML=Array.from({length:ribN},(_,i)=>`<div class="rib" style="transform:translateZ(${-180-i*GAP}px)"></div>`).join('')+hall.map(([f,c,a])=>`<figure class="pic" style="--ar:${a};--up:${a==='4/3'?-.42:a==='1/1'||a==='10/11'?-.55:-.66}"><img src="${f}" alt="${c}" decoding="async"><figcaption>${c}</figcaption></figure>`).join('');
+const pics3=all('.pic',world),ribs=all('.rib',world),heads=all('.head',walk);const W1={cur:-1,last:-1};
+W1.place=()=>{const s=innerWidth<761;pics3.forEach((e,i)=>{const side=i%2?-1:1;e.style.transform=i===hall.length-1?`translateZ(${zs[i]}px)`:`translate3d(${side*(s?innerWidth*.27:Math.min(innerWidth*.29,430))}px,0,${zs[i]}px) rotateY(${-side*(s?20:32)}deg)`})};
+W1.paint=p=>{const s=innerWidth<761,cam=p*(-ends-(s?60:-40)),set=(e,o)=>{o=Math.round(o*500)/500;if(e._o===o)return;e._o=o;e.style.opacity=o;e.style.visibility=o?'visible':'hidden'};
+  world.style.transform=`rotateY(${still?0:((Math.sin(p*11)*1.3+ax*1.3)*(1-seg(p,.85,1))).toFixed(3)}deg) translateZ(${cam.toFixed(2)}px)`;
+  pics3.forEach((e,i)=>{const d=zs[i]+cam;set(e,i===hall.length-1?ez(seg(d,-2300,-900)):Math.min(ez(seg(d,-2900,-1500)),1-ez(seg(d,s?120:200,s?420:520))))});
+  ribs.forEach((e,i)=>{const d=-180-i*GAP+cam;set(e,Math.min(ez(seg(d,-3600,-1200)),1-ez(seg(d,100,560))))});
+  texts(heads,p);const f=seg(p,.94,.985);$('wend').style.opacity=f;$('wend').style.visibility=f?'visible':'hidden'};
+
+/* ---------- one loop, timed by the clock so it feels the same on 60 and 120 Hz screens ---------- */
+let then=performance.now();
+function run(s,el,h,dt,sway){const r=el.getBoundingClientRect();if(r.height===0||r.top>h*1.3||r.bottom<-h*.3){s.cur=-1;return r}
+  const want=clamp(-r.top/(r.height-h));
+  if(s.cur<0||still)s.cur=want;else{s.cur+=(want-s.cur)*(1-Math.exp(-dt*.0058));if(Math.abs(want-s.cur)<.00004)s.cur=want}
+  if(s.cur!==s.last||sway){s.paint(s.cur);s.last=s.cur;if(s.watch)s.watch(dt)}return r}
+function tick(now){const dt=Math.min(now-then,200)||16;then=now;
+  const e=1-Math.exp(-dt*.004);ax+=(mx-ax)*e;ay+=(my-ay)*e;const sway=Math.abs(mx-ax)+Math.abs(my-ay)>.003;
+  if(page==='home'){const r=run(H1,hero,H1.H,dt,sway);top.classList.toggle('solid',r.bottom<H1.H*.5);run(W1,walk,innerHeight,dt,sway)}
+  else if(page==='residential'){const r=run(H2,inside,H2.H,dt,sway),on=r.bottom<H2.H*.5;top.classList.toggle('solid',on);top.classList.add('dark','lit')}
+  requestAnimationFrame(tick)}
+const ro=new ResizeObserver(()=>{if($('stage').clientWidth)H1.size();if($('istage').clientWidth)H2.size();W1.place();W1.last=-1});ro.observe($('stage'));ro.observe($('istage'));
+W1.place();show('home');if(location.hash)route();requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
