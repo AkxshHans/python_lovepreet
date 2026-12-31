@@ -181,7 +181,7 @@ h1{font-size:clamp(35px,4.5vw,65px);line-height:1.04;letter-spacing:-.036em}
 .world,.world>*{position:absolute;left:50%;top:48%}
 .world{will-change:transform;transform-style:preserve-3d}
 .rib{width:var(--rw);height:var(--rh);margin:calc(var(--rh)/-2) 0 0 calc(var(--rw)/-2);border:2px solid rgba(220,234,213,.55);box-shadow:inset 0 0 0 9px rgba(10,32,24,.5),inset 0 0 0 10px rgba(230,196,134,.5)}
-.pic,.rib{will-change:opacity;backface-visibility:hidden}
+.pic,.rib{backface-visibility:hidden}.pic{will-change:transform,opacity}
 .pic{width:var(--pw);margin:calc(var(--pw)*var(--up,-.62)) 0 0 calc(var(--pw)/-2)}
 .pic img{display:block;width:100%;aspect-ratio:var(--ar,4/3);object-fit:cover;border:1px solid rgba(230,196,134,.7);box-shadow:0 18px 40px rgba(4,18,12,.4);background:var(--deep)}
 .pic figcaption{margin-top:12px;font:500 22px/1.3 Figtree,sans-serif;letter-spacing:-.022em;color:#fff;text-shadow:0 1px 14px #06180f}
@@ -229,16 +229,27 @@ h1{font-size:clamp(35px,4.5vw,65px);line-height:1.04;letter-spacing:-.036em}
 .work figure{display:flex;flex-direction:column}.work .big{grid-row:1/3}
 .work .slot{aspect-ratio:4/3}.work .big .slot{aspect-ratio:auto;flex:1}
 figcaption b{color:var(--gold);font-weight:700;margin-right:6px}
+.reel{position:relative;margin-top:42px}
+.reel .row{--edge:max(24px,calc(50vw - 600px));display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--edge);padding:6px var(--edge) 14px;scrollbar-width:none;overscroll-behavior-x:contain}
+.reel .row::-webkit-scrollbar{display:none}
+.reel figure{flex:0 0 clamp(228px,22vw,286px);scroll-snap-align:start}
+.reel .slot{aspect-ratio:9/16;border-radius:4px}
+.reel figcaption{font-size:14px;line-height:1.5;margin-top:10px;color:var(--mute);font-weight:500}
+.reel nav{display:flex;gap:10px;margin-top:14px}
+.reel nav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(230,196,134,.6);background:none;color:var(--gold);font:500 20px/1 Figtree,sans-serif;cursor:pointer;transition:.3s}
+.reel nav button:hover{background:var(--gold);color:#12301f}.reel nav button:disabled{opacity:.35;cursor:default;background:none;color:var(--gold)}
+@media(max-width:760px){.reel .row{--edge:22px;gap:12px}.reel figure{flex-basis:64vw}}
 .work figcaption,.folio figcaption{font-size:14px;line-height:1.5;margin-top:10px;color:var(--mute);font-weight:500}
 @media(max-width:760px){.work{grid-template-columns:minmax(0,1fr)}.work .big{grid-row:auto}.work .big .slot{aspect-ratio:15/16;flex:none}}
 </style>
 <section class="sec far"><div class="wrap">
   <div class="rv"><p class="eye">Our work</p><h2>Recent Work Across the <em>Lower Mainland</em></h2><p class="lead">Take a closer look at our residential renovations and commercial tenant improvements.</p></div>
   <div class="work">
-    <figure class="big"><div class="slot tilt" style="--at:50% 40%"><img src="kitchen-teal.jpg" alt="Kitchen with teal tile backsplash, white shaker cabinets and lit wood shelves" loading="lazy"></div><figcaption><b>Residential</b> Kitchen with teal tile and lit shelves</figcaption></figure>
+    <figure class="big"><div class="slot tilt" style="--at:56% 50%"><img src="kitchen-teal.jpg" alt="Kitchen with teal tile backsplash, white shaker cabinets and lit wood shelves" loading="lazy"></div><figcaption><b>Residential</b> Kitchen with teal tile and lit shelves</figcaption></figure>
     <figure><div class="slot tilt" style="--i:1"><img src="final.jpg" alt="Aspire Clinic + Pharmacy reception desk" loading="lazy"></div><figcaption><b>Medical TI</b> Aspire Clinic + Pharmacy reception</figcaption></figure>
     <figure><div class="slot tilt" style="--i:1;--at:50% 42%"><img src="master-bath.jpg" alt="Primary bathroom with a vaulted ceiling, arched window and stone vanity" loading="lazy"></div><figcaption><b>Residential</b> Primary bathroom with a vaulted ceiling</figcaption></figure>
   </div>
+</div><div class="reel" data-reel="mix"></div><div class="wrap">
   <div class="btns rv"><a class="btn ghost" href="#portfolio">View Full Portfolio</a></div>
 </div></section>
 </div>
@@ -292,6 +303,7 @@ figcaption b{color:var(--gold);font-weight:700;margin-right:6px}
 </div></section>
 <section class="sec"><div class="wrap"><h2 class="rv">Core Residential <em>Services</em></h2><div class="grid" style="--n:2" data-grid="res"></div></div></section>
 <section class="sec far"><div class="wrap"><h2 class="rv">Our 4-Step <em>Residential Process</em></h2><ol class="steps" data-steps></ol></div></section>
+<section class="sec far"><div class="wrap"><div class="rv"><p class="eye">Finished homes</p><h2>See the work <em>in motion.</em></h2></div></div><div class="reel" data-reel="home"></div></section>
 <section class="sec far"><div class="wrap"><div class="work">
   <figure class="big"><div class="slot tilt" style="--at:50% 45%"><img src="tub-glass.jpg" alt="Bathroom with a glass-screened tub, stone-look tile and a wood vanity" loading="lazy"></div><figcaption><b>Residential</b> Glass-screened tub and wood vanity</figcaption></figure>
   <figure><div class="slot tilt" style="--i:1;--at:50% 72%"><img src="long-vanity.jpg" alt="Long wood vanity with a veined quartz counter" loading="lazy"></div><figcaption><b>Residential</b> Long vanity with a veined counter</figcaption></figure>
@@ -304,8 +316,7 @@ figcaption b{color:var(--gold);font-weight:700;margin-right:6px}
 <section class="ph"><div class="wrap"><div class="rv"><p class="eye">Commercial Tenant Improvements</p><h1>Turnkey Medical Clinics &amp; Commercial Spaces <em>Delivered on Schedule.</em></h1><p class="lead">We partner with doctors, healthcare practitioners, and business owners across the Lower Mainland to build compliant, high-performing workspaces without costly delays.</p><div class="btns"><a class="btn" href="#contact">Discuss Your Commercial Space</a></div></div>
   <div class="slot tilt"><img src="clinic-desk-2.jpg" alt="Clinic reception desk with dark wood slats and under-lighting"></div></div></section>
 <section class="sec"><div class="wrap"><h2 class="rv">Specialized <em>Sectors</em></h2><div class="grid odd" data-grid="com"></div></div></section>
-<style>.film .slot{aspect-ratio:16/9;margin-top:0}.film p{margin-top:12px;font-size:14px;color:var(--mute);font-weight:500}.film p b{color:var(--gold);margin-right:6px}</style>
-<section class="sec film"><div class="wrap"><div class="slot"><video src="aspire-wide.mp4" poster="aspire-wide.jpg" muted loop playsinline preload="none" aria-label="Moving view across the Aspire Clinic + Pharmacy reception and pharmacy"></video></div><p><b>Medical TI</b> Aspire Clinic + Pharmacy, reception and pharmacy</p></div></section>
+<section class="sec far"><div class="wrap"><div class="rv"><p class="eye">Medical TI</p><h2>Step inside <em>Aspire Clinic + Pharmacy.</em></h2></div></div><div class="reel" data-reel="clinic"></div></section>
 <section class="two lite" style="margin-top:114px"><div class="wrap"><h2 class="rv">Why Business &amp; Clinic Owners <em>Trust Us</em></h2><div class="pair" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))" id="trust"></div></div></section>
 <section class="sec"><div class="wrap"><div class="work" style="margin-top:0">
   <figure class="big"><div class="slot tilt" style="--at:50% 60%"><img src="washroom-art.jpg" alt="Clinic washroom with sage tile, textured wallpaper and an oak vanity" loading="lazy"></div><figcaption><b>Medical TI</b> Patient washroom in sage tile and oak</figcaption></figure>
@@ -343,7 +354,7 @@ figcaption b{color:var(--gold);font-weight:700;margin-right:6px}
 .site{background:var(--bg2);border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 .site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding:30px 0}
 .site .desc{max-width:52ch;line-height:1.55}
-.site a.by{padding:12px 0}.site a.by:hover{color:var(--gold)}
+.site a.by{display:flex;align-items:center;gap:13px;padding:6px 0;line-height:1.35}.site a.by img{display:block;width:auto;height:62px;transition:transform .6s var(--ease)}.site a.by b{display:block;font-weight:600;font-size:15px;color:var(--ink)}.site a.by:hover b{color:var(--gold)}.site a.by:hover img{transform:rotate(-8deg) scale(1.05)}
 @media(max-width:900px){.cta{margin-top:84px;padding:84px 0}.cta>.wrap{grid-template-columns:minmax(0,1fr);gap:44px}.card{padding:28px 22px}.site .wrap{flex-direction:column;align-items:flex-start}}
 </style>
 <section class="cta" id="contact"><div class="wrap">
@@ -355,7 +366,7 @@ figcaption b{color:var(--gold);font-weight:700;margin-right:6px}
     <a class="btn" id="ctaB" href="mailto:info@pythoncontracting.ca"></a></div>
 </div></section>
 </main>
-<footer class="site"><div class="wrap"><a class="logo" href="#home" aria-label="Python Contracting, home"><img class="m" src="mark.png" alt="" width="172" height="240"><div><img class="w" src="word.png" alt="Python" width="400" height="63"><span>CONTRACTING</span></div></a><span class="desc">Renovation and construction company based in British Columbia, Canada, specializing in residential home renovations and commercial tenant improvements.</span><a class="by" href="https://www.instagram.com/buildwithakashhans/">Crafted by Vainqueur Agency</a></div></footer>
+<footer class="site"><div class="wrap"><a class="logo" href="#home" aria-label="Python Contracting, home"><img class="m" src="mark.png" alt="" width="172" height="240"><div><img class="w" src="word.png" alt="Python" width="400" height="63"><span>CONTRACTING</span></div></a><span class="desc">Renovation and construction company based in British Columbia, Canada, specializing in residential home renovations and commercial tenant improvements.</span><a class="by" href="https://www.instagram.com/buildwithakashhans/"><img src="vainqueur-seal.png" alt="" width="238" height="224" loading="lazy"><span>Crafted by<b>Vainqueur Agency</b></span></a></div></footer>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","name":"Python Contracting Ltd.","telephone":"+1-604-441-9760","email":"info@pythoncontracting.ca","address":{"@type":"PostalAddress","streetAddress":"409-8117 200 St","addressLocality":"Langley","addressRegion":"BC","addressCountry":"CA"},"areaServed":["Fraser Valley","Lower Mainland","Greater Vancouver"],"founder":{"@type":"Person","name":"Lovepreet Singh"}}</script>
 
 <script>
@@ -370,7 +381,7 @@ const story=`<div class="wrap"><div><div class="rv"><p class="eye">Our Story &am
 <p class="lead rv" style="--i:1">Operating across Fraser Valley and the Greater Vancouver area, our company was built around two distinct specialties: custom residential renovations and commercial tenant improvements, including specialized medical, dental, and healthcare clinics as well as professional offices.</p>
 <p class="lead rv" style="--i:1">While most contractors focus on only one side of the industry, our dual expertise is our clients' biggest advantage. Homeowners benefit from the strict scheduling, code compliance, and project management discipline required in commercial builds. Business owners and healthcare practitioners benefit from the fine finishing, architectural detail, and personal care we bring to custom homes.</p>
 <dl class="stats rv" style="--i:2"><div><dt>In the construction industry</dt><dd><span data-n="6">6</span> yrs</dd></div><div><dt>Specialties, one standard</dt><dd><span data-n="2">2</span></dd></div><div><dt>Point of contact, start to handover</dt><dd><span data-n="1">1</span></dd></div></dl></div>
-<div class="slot tilt"><video src="aspire-tall.mp4" poster="aspire-tall.jpg" muted loop playsinline preload="none" aria-label="Aspire Clinic + Pharmacy reception desk"></video></div></div>`;
+<div class="slot tilt"><video src="clip-plant.mp4" poster="clip-plant.jpg" muted loop playsinline preload="none" aria-label="Aspire Clinic + Pharmacy reception desk"></video></div></div>`;
 all('[data-story]').forEach(e=>e.innerHTML=story);
 const trust=['Licensed & Insured','WorkSafeBC Compliant','Permits & Code Management','Transparent Fixed-Scope Proposals'];
 $('marq').innerHTML=[0,1,2,3].map(k=>trust.map(w=>`<span${k?' aria-hidden="true"':''}>${w}</span>`).join('')).join('');
@@ -384,10 +395,21 @@ const steps=[['On-Site Consultation','We walk your home, listen to your goals, a
 all('[data-steps]').forEach(o=>o.innerHTML=steps.map(([h,t],i)=>`<li class="rv" style="--i:${i}"><b aria-hidden="true">0${i+1}</b><h3>${h}</h3><p>${t}</p></li>`).join(''));
 $('trust').innerHTML=[['Lease-Deadline Driven','We structure our construction schedule around your lease commencement and target opening date.'],['Permit & Code Expertise','Experienced working alongside architects, mechanical/electrical engineers, and municipal building inspectors across Langley, Surrey, Burnaby, and Greater Vancouver.'],['Landlord & Strata Coordination','We manage building rules, after-hours noisy work windows, insurance certificates, and fire-safety sign-offs so you can focus on launching your business.']].map(([h,t],i)=>`<div class="rv" style="--i:${i}"><h3 style="margin-top:0">${h}</h3><p>${t}</p></div>`).join('');
 
+/* ---------- clip rows: [file, tag, caption]. Each clip needs a .mp4 and a .jpg with the same name ---------- */
+const clip={island:['clip-kitchen-island','Residential','Kitchen island with woven pendants'],wall:['clip-kitchen-wall','Residential','Teal tile and white shaker cabinets'],bar:['clip-bar','Residential','Lit shelves and wine fridge'],shower:['clip-shower','Residential','Glass walk-in shower'],stair:['clip-stair','Residential','Oak stair and railing'],living:['clip-living','Residential','Living room with an exposed beam'],deck:['clip-deck','Residential','Stained wood deck'],lake:['clip-lake','Residential','Waterfront deck and railing'],
+street:['clip-street','Medical TI','From the street to reception'],pharmacy:['clip-pharmacy','Medical TI','Pharmacy with lit shelving'],corridor:['clip-corridor','Medical TI','Exam room corridor'],reception:['clip-reception','Medical TI','Reception desk and pendants'],lamps:['clip-lamps','Medical TI','Waiting area lighting']};
+const film=([f,t,c],i=0,ar)=>`<div class="slot tilt" style="--i:${Math.min(i,4)}${ar?`;--ar:${ar}`:''}"><video src="${f}.mp4" poster="${f}.jpg" muted loop playsinline preload="none" aria-label="${c}"></video></div><figcaption><b>${t}</b> ${c}</figcaption>`;
+const reels={home:['island','wall','shower','living','stair','bar','deck','lake'],clinic:['street','reception','pharmacy','corridor','lamps'],mix:['island','street','deck','pharmacy','shower','lake','corridor']};
+all('[data-reel]').forEach(el=>{el.innerHTML=`<div class="row" tabindex="0" role="group" aria-label="Project clips">${reels[el.dataset.reel].map((k,i)=>`<figure>${film(clip[k],i)}</figure>`).join('')}</div><div class="wrap"><nav aria-label="Scroll clips"><button aria-label="Previous clips">←</button><button aria-label="Next clips">→</button></nav></div>`;
+  const row=el.firstElementChild,[a,b]=all('button',el),step=()=>row.querySelector('figure').offsetWidth+18,go=n=>row.scrollBy({left:n*step()*(innerWidth<761?1:2),behavior:still?'auto':'smooth'});
+  const ends=()=>{a.disabled=row.scrollLeft<8;b.disabled=row.scrollLeft>row.scrollWidth-row.clientWidth-8;el.querySelector('nav').hidden=a.disabled&&b.disabled};
+  a.onclick=()=>go(-1);b.onclick=()=>go(1);row.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}};row.addEventListener('scroll',ends,{passive:true});new ResizeObserver(ends).observe(row)});
+
 /* ---------- portfolio: add a photo by adding a line [file, tag, caption, shape] ---------- */
 const R='Residential',M='Medical TI',K='Commercial';
-const photos=[['final.jpg',M,'Aspire Clinic + Pharmacy reception','4/3'],['master-bath.jpg',R,'Primary bathroom with a vaulted ceiling','3/4'],['kitchen-teal.jpg',R,'Kitchen with teal tile and lit shelves','10/11'],['marble-shower.jpg',R,'Walk-in shower with large-format tile','3/4'],['clinic-desk-2.jpg',M,'Clinic reception desk, nearing completion','4/3'],['bath-1.jpg',R,'Bathroom with a tiled walk-in shower','3/4'],['soaker-tub.jpg',R,'Freestanding soaker tub','4/5'],['washroom-pink.jpg',M,'Clinic washroom in rose tile','3/4'],['long-vanity.jpg',R,'Long vanity with a veined counter','3/4'],['waiting.jpg',M,'Clinic waiting area','3/4'],['tub-glass.jpg',R,'Glass-screened tub and wood vanity','1/1'],['clinic-sink.jpg',M,'Clinic room millwork and sink','4/3'],['slate-shower.jpg',R,'Dark tiled shower with a glass door','5/7'],['staff-kitchen.jpg',K,'Staff kitchen','3/4'],['washroom-art.jpg',M,'Clinic washroom in sage tile and oak','3/4'],['bath-2.jpg',R,'Vanity with a backlit mirror','3/4'],['exam-1.jpg',M,'Exam room','3/4'],['loft-tub.jpg',R,'Tub and shower under a sloped ceiling','3/4'],['quartz-vanity.jpg',R,'Wood vanity with a quartz counter','3/4'],['workstation.jpg',K,'Slatted oak workstation','3/4'],['clinic-desk-1.jpg',M,'Reception desk from the entry side','4/3'],['exam-station.jpg',M,'Exam room workstation','3/4'],['exam-2.jpg',M,'Exam room with treatment bed','3/4']];
-$('folio').innerHTML=photos.map(([f,t,c,a])=>`<figure data-t="${t}"><div class="slot tilt" style="--ar:${a}"><img src="${f}" alt="${c}" loading="lazy"></div><figcaption><b>${t}</b> ${c}</figcaption></figure>`).join('');
+const photos=[['final.jpg',M,'Aspire Clinic + Pharmacy reception','4/3'],['master-bath.jpg',R,'Primary bathroom with a vaulted ceiling','3/4'],['kitchen-teal.jpg',R,'Kitchen with teal tile and lit shelves','6/5'],['marble-shower.jpg',R,'Walk-in shower with large-format tile','3/4'],['clinic-desk-2.jpg',M,'Clinic reception desk, nearing completion','4/3'],['bath-1.jpg',R,'Bathroom with a tiled walk-in shower','3/4'],['soaker-tub.jpg',R,'Freestanding soaker tub','4/5'],['washroom-pink.jpg',M,'Clinic washroom in rose tile','3/4'],['long-vanity.jpg',R,'Long vanity with a veined counter','3/4'],['waiting.jpg',M,'Clinic waiting area','3/4'],['tub-glass.jpg',R,'Glass-screened tub and wood vanity','1/1'],['clinic-sink.jpg',M,'Clinic room millwork and sink','4/3'],['slate-shower.jpg',R,'Dark tiled shower with a glass door','5/7'],['staff-kitchen.jpg',K,'Staff kitchen','3/4'],['washroom-art.jpg',M,'Clinic washroom in sage tile and oak','3/4'],['bath-2.jpg',R,'Vanity with a backlit mirror','3/4'],['exam-1.jpg',M,'Exam room','3/4'],['loft-tub.jpg',R,'Tub and shower under a sloped ceiling','3/4'],['quartz-vanity.jpg',R,'Wood vanity with a quartz counter','3/4'],['workstation.jpg',K,'Slatted oak workstation','3/4'],['clinic-desk-1.jpg',M,'Reception desk from the entry side','4/3'],['exam-station.jpg',M,'Exam room workstation','3/4'],['exam-2.jpg',M,'Exam room with treatment bed','3/4']];
+[['wall',2],['street',4],['deck',7],['shower',10],['pharmacy',13],['living',16],['island',19],['corridor',22],['lake',25],['stair',28],['reception',31],['bar',33],['lamps',35]].forEach(([k,n])=>photos.splice(n,0,clip[k]));
+$('folio').innerHTML=photos.map(([f,t,c,a])=>f.startsWith('clip-')?`<figure data-t="${t}">${film([f,t,c],0,'3/4')}</figure>`:`<figure data-t="${t}"><div class="slot tilt" style="--ar:${a}"><img src="${f}" alt="${c}" loading="lazy"></div><figcaption><b>${t}</b> ${c}</figcaption></figure>`).join('');
 $('fil').innerHTML=['All',R,M,K].map((t,i)=>`<button aria-pressed="${!i}">${t}</button>`).join('');
 $('fil').onclick=e=>{const b=e.target.closest('button');if(!b)return;all('button',$('fil')).forEach(x=>x.setAttribute('aria-pressed',x===b));all('figure',$('folio')).forEach(f=>f.hidden=b.textContent!=='All'&&f.dataset.t!==b.textContent)};
 
@@ -415,7 +437,7 @@ function show(n){page=n;all('.view').forEach(v=>v.hidden=v.id!=='v-'+n);
   const [h,p,b]=ctas[n];$('ctaH').innerHTML=h;$('ctaP').textContent=p;$('ctaB').textContent=b;
   const kind=n==='residential'?'Residential':n==='commercial'?'Commercial or medical':'';
   $('ctaB').href='mailto:info@pythoncontracting.ca?subject='+encodeURIComponent(b)+'&body='+encodeURIComponent(`Name:\nPhone:\nProject type: ${kind}\nAddress or area:\nApproximate square footage:\nBudget range:\nTarget start or opening date:\nDetails:\n`);
-  if(n==='home'){H1.boot()}else if(n==='residential'){H2.boot()}else top.classList.add('solid')}
+  if(n==='home'){H1.boot().then(hang)}else if(n==='residential'){H2.boot()}else top.classList.add('solid')}
 function route(){const h=location.hash.slice(1)||'home';
   if(ctas[h]){show(h);scrollTo(0,0);return}
   if(h==='specialties'&&page!=='home')show('home');
@@ -427,7 +449,7 @@ addEventListener('keydown',e=>e.key==='Escape'&&setMenu(false));
 addEventListener('hashchange',route);
 
 /* ---------- 3D scenes ----------
-   Hero: shell.jpg (bare room), plate.jpg (floor and walls in), final.jpg (finished clinic).
+   Hero, 3072 px wide: hero-shell.jpg (bare room), hero-plate.jpg (floor and walls in), hero-final.jpg (finished clinic).
      time1.png / time2.png say when each pixel is built: 16-bit time in red+green, layer mask in blue
      (time1: shell to plate, desk layer. time2: plate to final, lamps and monitors layer).
    Residential: four photos treated as real rooms, so the camera can walk into them. */
@@ -436,11 +458,8 @@ in vec2 a;out vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,
 const FS=`#version 300 es
 precision highp float;in vec2 v;out vec4 o;
 uniform sampler2D A,B,C,S,T;uniform vec2 win,foc;uniform vec3 cam;uniform float p,lit,lod;
-const vec2 c0=vec2(.5,.573);const ivec2 M=ivec2(2047,1535);
-vec2 one(sampler2D t,ivec2 i){vec3 c=texelFetch(t,clamp(i,ivec2(0),M),0).rgb;return vec2((c.r*65280.+c.g*255.)/65535.,c.b);}
-/* time (x) and mask (y), read at 16-bit precision so every edge glides */
-vec2 when(sampler2D t,vec2 s){vec2 q=s*vec2(2048.,1536.)-.5,f=fract(q);ivec2 i=ivec2(floor(q));
-  vec2 r=mix(mix(one(t,i),one(t,i+ivec2(1,0)),f.x),mix(one(t,i+ivec2(0,1)),one(t,i+ivec2(1,1)),f.x),f.y);return vec2(.05+.9*r.x,r.y);}
+const vec2 c0=vec2(.5,.573);/* time (x) and mask (y), stored as half floats so the GPU blends them smoothly */
+vec2 when(sampler2D t,vec2 s){vec2 r=textureLod(t,s,0.).rg;return vec2(.05+.9*r.x,r.y);}
 float rev(float t){return smoothstep(t-.002,t+.022,p);}
 float glow(float t){float k=(p-t-.009)/.012;return exp(-k*k);}
 float smax(float a,float b){float h=clamp(.5+.5*(a-b)/.02,0.,1.);return mix(b,a,h)+.02*h*(1.-h);}
@@ -471,9 +490,9 @@ void main(){vec3 a=inside(A,wa,fa,ma,ra,ca,la);if(x>0.)a=mix(a,inside(B,wb,fb,mb
 
 function Scene(canvas,box,frag,files,names,vars){
   const s={W:1,H:1,q:1,cur:-1,last:-1,ready:false,dead:false,U:{}};let gl,slow=0;
-  s.size=()=>{s.W=box.clientWidth||1;s.H=box.clientHeight||1;const r=Math.min(devicePixelRatio||1,s.W<s.H?2:1.6)*s.q;canvas.width=Math.round(s.W*r);canvas.height=Math.round(s.H*r);if(gl)gl.viewport(0,0,canvas.width,canvas.height);s.last=-1};
-  /* if a phone can't hold 45+ frames a second, draw fewer pixels rather than stutter */
-  s.watch=dt=>{if(!s.ready||dt>120)return;slow=slow*.92+(dt>23?1:0)*.08;if(slow>.6&&s.q>.55){s.q*=.82;slow=0;s.size()}};
+  s.size=()=>{s.W=box.clientWidth||1;s.H=box.clientHeight||1;const r=Math.min(devicePixelRatio||1,2,Math.sqrt((s.W<s.H?1.5e6:3e6)/(s.W*s.H)))*s.q;canvas.width=Math.round(s.W*r);canvas.height=Math.round(s.H*r);if(gl)gl.viewport(0,0,canvas.width,canvas.height);s.last=-1};
+  /* if a device can't hold 45+ frames a second, draw fewer pixels, at most twice, rather than stutter */
+  s.watch=dt=>{if(!s.ready||dt>120||s.q<.7)return;slow=slow*.95+(dt>23?1:0)*.05;if(slow>.7){s.q*=.84;slow=0;s.size()}};
   const wait=()=>new Promise(r=>requestAnimationFrame(r));
   s.boot=async()=>{if(s.started)return;s.started=true;try{
     gl=s.gl=canvas.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});if(!gl)throw 'no webgl2';
@@ -482,11 +501,16 @@ function Scene(canvas,box,frag,files,names,vars){
     const l=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
     for(const n of [...names,...vars])s.U[n]=gl.getUniformLocation(pr,n);
     gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
-    const pics=await Promise.all(files.map(async f=>{const b=await(await fetch(f)).blob(),i=new Image();i.src=URL.createObjectURL(b);await i.decode();return i}));
-    for(let i=0;i<pics.length;i++){await wait();const data=files[i].endsWith('.png');gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,pics[i]);
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-      if(data){gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST)}else{gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}
-      if(names[i])gl.uniform1i(s.U[names[i]],i);URL.revokeObjectURL(pics[i].src)}
+    const pics=await Promise.all(files.map(async f=>createImageBitmap(await(await fetch(f)).blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'})));
+    for(let i=0;i<pics.length;i++){await wait();const data=files[i].endsWith('.png'),im=pics[i];gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      if(data){/* unpack 16-bit time (red high byte, green low byte) and mask (blue) into a filterable RG16F texture */
+        const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
+        const d=x.getImageData(0,0,im.width,im.height).data,f=new Float32Array(im.width*im.height*2);
+        for(let j=0,k=0;j<d.length;j+=4,k+=2){f[k]=(d[j]*256+d[j+1])/65535;f[k+1]=d[j+2]/255}
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RG16F,im.width,im.height,0,gl.RG,gl.FLOAT,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)}
+      else{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}
+      if(names[i])gl.uniform1i(s.U[names[i]],i);im.close&&im.close()}
     s.ready=true;s.size();canvas.classList.add('on')
   }catch(e){console.log('3D scene off:',e);s.dead=true;s.last=-1;canvas.remove()}};
   return s}
@@ -506,10 +530,10 @@ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!still){mx=e.clie
 const hero=$('hero'),rail=[...$('rail').children],htx=all('.tx',hero);
 const wide=curve([[0,.5,.6,.985,-.20,0,0],[.2,.5,.63,.965,.08,0,.45],[.42,.49,.47,.95,-.12,0,.45],[.55,.41,.38,.82,.05,0,.5],[.76,.51,.58,.94,.2,0,.75],[.95,.387,.53,.775,-.02,0,.42],[1,.385,.53,.77,.04,0,.5]]);
 const tall=curve([[0,.24,.5,.98,-.10,0,0],[.2,.44,.5,.965,.06,0,.35],[.42,.66,.5,.96,-.06,0,.42],[.56,.40,.45,.91,.06,0,.48],[.69,.45,.49,.95,.17,0,.62],[.78,.72,.5,.96,.12,0,.6],[.93,.405,.44,.87,0,0,.45],[1,.40,.43,.86,.05,0,.52]]);
-const H1=Scene($('room'),$('stage'),FS,['shell.jpg','plate.jpg','final.jpg','time1.png','time2.png'],['A','B','C','S','T'],['win','foc','cam','p','lit','lod']);
+const H1=Scene($('room'),$('stage'),FS,['hero-shell.jpg','hero-plate.jpg','hero-final.jpg','time1.png','time2.png'],['A','B','C','S','T'],['win','foc','cam','p','lit','lod']);
 H1.draw=p=>{const g=H1.gl,U=H1.U,[,fx,fy,s,tx,ty,tz]=(H1.W<H1.H?tall:wide)(p),[w,h]=cover(H1.W/H1.H,2048/1536,s);
   g.uniform2f(U.win,w,h);g.uniform2f(U.foc,clamp(fx,w/2,1-w/2),clamp(fy,h/2,1-h/2));g.uniform3f(U.cam,(tx+ax*.07)*.708,(ty+ay*.05)*.944,tz);
-  g.uniform1f(U.p,p);g.uniform1f(U.lit,ez(seg(p,.46,.58)));g.uniform1f(U.lod,Math.max(0,Math.log2(w*2048/$('room').width)));g.drawArrays(g.TRIANGLES,0,3)};
+  g.uniform1f(U.p,p);g.uniform1f(U.lit,ez(seg(p,.46,.58)));g.uniform1f(U.lod,Math.max(0,Math.log2(w*3072/$('room').width)-.35));g.drawArrays(g.TRIANGLES,0,3)};
 H1.paint=p=>{if(H1.ready)H1.draw(p);else if(H1.dead)$('stage').style.backgroundImage=`url(${p<.27?'shell':p<.6?'plate':'final'}.jpg)`;
   texts(htx,p);$('cue').style.opacity=1-seg(p,.03,.06);$('rail').style.opacity=seg(p,.10,.14);$('bar').style.transform=`scaleX(${p})`;
   const sw=H1.W<761?.065:.265;$('veil').style.opacity=1-seg(p,sw-.02,sw+.04);$('shade').style.opacity=seg(p,sw-.01,sw+.05);
@@ -525,17 +549,18 @@ H2.draw=p=>{const g=H2.gl,U=H2.U;let i=0;while(i<3&&p>=cuts[i]+fade/2)i++;const 
     const [w,h]=cover(H2.W/H2.H,w0/h0,phone?sp:.985),V=[vx/w0,vy/h0];
     const fx=clamp(phone&&xp||V[0],w/2,1-w/2),fy=clamp(phone?lp:ld,h/2,1-h/2);
     g.uniform1i(U[c.toUpperCase()],n);g.uniform2f(U['w'+c],w,h);g.uniform2f(U['f'+c],fx,fy);g.uniform2f(U['m'+c],V[0],V[1]);g.uniform4f(U['r'+c],r[0]/w0,r[1]/h0,r[2]/w0,r[3]/h0);
-    const k=clamp(t);g.uniform3f(U['c'+c],Math.sin(k*3.1)*.05+ax*.05,ay*.04,go*k*(.55+.45*k)+.02);g.uniform1f(U['l'+c],Math.max(0,Math.log2(w*w0/$('iroom').width)))});
+    const k=clamp(t);g.uniform3f(U['c'+c],Math.sin(k*3.1)*.05+ax*.05,ay*.04,go*k*(.55+.45*k)+.02);g.uniform1f(U['l'+c],Math.max(0,Math.log2(w*1800/$('iroom').width)-.35))});
   g.uniform1f(U.x,mixv);g.drawArrays(g.TRIANGLES,0,3)};
 H2.paint=p=>{if(H2.ready)H2.draw(p);else if(H2.dead)$('istage').style.backgroundImage=`url(${['walk-bath','walk-shower','walk-tub','walk-kitchen'][cuts.filter(c=>p>c).length]}.jpg)`;
   texts(itx,p);$('icue').style.opacity=1-seg(p,.02,.06);$('ibar').style.transform=`scaleX(${p})`;if(H2.W<761){const k=seg(p,.13,.24);$('ishade').style.opacity=1-k;$('ishade2').style.opacity=k}else $('ishade').style.opacity=1};
 
 /* ---------- corridor: homes, a pause, then clinics ---------- */
 const walk=$('walk'),world=$('world'),GAP=680;
-const homes=[['master-bath.jpg','Primary bathroom','3/4'],['kitchen-teal.jpg','Kitchen in teal tile','10/11'],['marble-shower.jpg','Walk-in shower','3/4'],['soaker-tub.jpg','Freestanding tub','4/5'],['tub-glass.jpg','Glass-screened tub','1/1'],['bath-1.jpg','Backlit vanity','3/4']];
+const homes=[['master-bath.jpg','Primary bathroom','3/4'],['kitchen-teal.jpg','Kitchen in teal tile','6/5'],['marble-shower.jpg','Walk-in shower','3/4'],['soaker-tub.jpg','Freestanding tub','4/5'],['tub-glass.jpg','Glass-screened tub','1/1'],['bath-1.jpg','Backlit vanity','3/4']];
 const clinics=[['waiting.jpg','Waiting area','3/4'],['washroom-pink.jpg','Patient washroom','3/4'],['exam-1.jpg','Exam room','3/4'],['workstation.jpg','Slatted oak workstation','3/4'],['washroom-art.jpg','Washroom in sage tile','3/4'],['clinic-desk-2.jpg','Reception desk, nearing completion','4/3']];
 const hall=[...homes,...clinics],zs=hall.map((_,i)=>-520-i*GAP-(i>=homes.length?GAP:0)),ends=zs[zs.length-1],ribN=Math.ceil(-ends/GAP)+2;
-world.innerHTML=Array.from({length:ribN},(_,i)=>`<div class="rib" style="transform:translateZ(${-180-i*GAP}px)"></div>`).join('')+hall.map(([f,c,a])=>`<figure class="pic" style="--ar:${a};--up:${a==='4/3'?-.42:a==='1/1'||a==='10/11'?-.55:-.66}"><img src="${f}" alt="${c}" decoding="async"><figcaption>${c}</figcaption></figure>`).join('');
+world.innerHTML=Array.from({length:ribN},(_,i)=>`<div class="rib" style="transform:translateZ(${-180-i*GAP}px)"></div>`).join('')+hall.map(([f,c,a])=>`<figure class="pic" style="--ar:${a};--up:${a==='4/3'||a==='6/5'?-.45:a==='1/1'||a==='10/11'?-.55:-.66}"><img data-src="w/${f}" alt="${c}" decoding="async"><figcaption>${c}</figcaption></figure>`).join('');
+const hang=()=>all('img[data-src]',world).forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});
 const pics3=all('.pic',world),ribs=all('.rib',world),heads=all('.head',walk);const W1={cur:-1,last:-1};
 W1.place=()=>{const s=innerWidth<761;pics3.forEach((e,i)=>{const side=i%2?-1:1;e.style.transform=i===hall.length-1?`translateZ(${zs[i]}px)`:`translate3d(${side*(s?innerWidth*.27:Math.min(innerWidth*.29,430))}px,0,${zs[i]}px) rotateY(${-side*(s?20:32)}deg)`})};
 W1.paint=p=>{const s=innerWidth<761,cam=p*(-ends-(s?60:-40)),set=(e,o)=>{o=Math.round(o*500)/500;if(e._o===o)return;e._o=o;e.style.opacity=o;e.style.visibility=o?'visible':'hidden'};
@@ -548,7 +573,7 @@ W1.paint=p=>{const s=innerWidth<761,cam=p*(-ends-(s?60:-40)),set=(e,o)=>{o=Math.
 let then=performance.now();
 function run(s,el,h,dt,sway){const r=el.getBoundingClientRect();if(r.height===0||r.top>h*1.3||r.bottom<-h*.3){s.cur=-1;return r}
   const want=clamp(-r.top/(r.height-h));
-  if(s.cur<0||still)s.cur=want;else{s.cur+=(want-s.cur)*(1-Math.exp(-dt*.0058));if(Math.abs(want-s.cur)<.00004)s.cur=want}
+  if(s.cur<0||still){s.cur=s.mid=want}else{const k=1-Math.exp(-dt*.0105);s.mid+=(want-s.mid)*k;s.cur+=(s.mid-s.cur)*k;if(Math.abs(want-s.cur)+Math.abs(want-s.mid)<.00006)s.cur=s.mid=want}
   if(s.cur!==s.last||sway){s.paint(s.cur);s.last=s.cur;if(s.watch)s.watch(dt)}return r}
 function tick(now){const dt=Math.min(now-then,200)||16;then=now;
   const e=1-Math.exp(-dt*.004);ax+=(mx-ax)*e;ay+=(my-ay)*e;const sway=Math.abs(mx-ax)+Math.abs(my-ay)>.003;
